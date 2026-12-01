@@ -2,7 +2,7 @@
 Virtual GPU Accelerated instance (vGPU)
 ==============================================
 
-Last changed: 2026-08-13
+Last changed: 2026-12-01
 
 .. NOTE::
    The NAIC orchestrator is temporarily unavailable. For alternative
