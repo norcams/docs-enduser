@@ -70,6 +70,7 @@ Here, you need to fill in:
 * Email address, which will be presented to the world as the point of contact for this DNS zone.
 
 The rest is optional or has default values that you usually don't need to adjust unless you know what you're doing. After completing the form, click **Submit** to create the zone:
+**Note**: The maximum number of characters for the *Description* field is currently at 163!
 
 .. image:: images/dns-create-zone-02.png
    :align: center
