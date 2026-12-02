@@ -1,12 +1,12 @@
-==============================================
-Virtual GPU Accelerated instance (vGPU)
-==============================================
+==========================
+vGPU-accelerated instances
+==========================
 
 Last changed: 2026-12-01
 
 .. NOTE::
    The NAIC orchestrator is temporarily unavailable. For alternative
-   solutions for short lived vGPU instances in NREC for AI/ML tasks,
+   solutions for short-lived vGPU instances in NREC for AI/ML tasks,
    please `contact support`_
 
 .. WARNING::
@@ -23,45 +23,44 @@ Last changed: 2026-12-01
 
 .. contents::
 
-.. _apply for an vGPU project: https://request.nrec.no/
+.. _apply for a vGPU project: https://request.nrec.no/
 .. _support page: support.html
 .. _contact support: support.html
 .. _NVIDIA Container Toolkit: https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html
 .. _Norwegian AI Cloud: https://naic.no
 
-This document describes the use of Virtual GPU (vGPU) accelerated
-instances in NREC.
+This document describes how to use vGPU-accelerated instances in NREC.
 
 
 Access Policy
 -------------
 
-This is based on estimated life span of the vGPU instance:
+Access is granted based on the expected lifespan of the vGPU instance:
 
-* Short lived vGPU instances in NREC for AI/ML tasks are provided by
+* Short-lived vGPU instances in NREC for AI/ML tasks are provided by
   `Norwegian AI Cloud`_ (NAIC). To apply, please contact
   support@naic.no.
 
 * For vGPU instances required to run for a longer duration (maximum 6
-  months), `apply for an vGPU project`_.
+  months), `apply for a vGPU project`_.
 
-In general, we want "pure" vGPU projects for easier resource
-control. The vGPU resources must be used. Having instances running
-idle is not acceptable in the vGPU infrastructure. Please remember to
-delete the instance when it's no longer needed.
+In general, we prefer dedicated vGPU projects to simplify resource
+management. vGPU resources must be actively used. Idle instances are
+not acceptable on the vGPU infrastructure. Please delete instances
+when they are no longer needed.
 
 .. NOTE::
-  You will not be able to add vGPU resources to an existing non-vGPU project
+  You cannot add vGPU resources to an existing non-vGPU project.
 
-If you paid for the hardware yourself, we will not interfere in
-whether non-needed instances are deleted. For any inquiries, please
+If you paid for the hardware yourself, we will not require you to
+delete unused instances. For any inquiries, please
 use the normal support channels as described on our `support page`_.
 
 Hardware
 --------
 
-The hypervisors providing the vGPU resources have CPU and GPU of the
-following types:
+The hypervisors that provide vGPU resources use the following CPU and
+GPU types:
 
 +----------------------------------------+---------------------------------+---------+---------+
 |Central Processing Unit (CPU)           |Graphical Processing Unit (GPU)  |VRAM     | Region  |
@@ -80,9 +79,8 @@ following types:
 Flavors
 -------
 
-We provide the following flavor configurations for Virtual CPU cores,
-main memory, physical disk storage space and virtual GPU type and
-memory:
+We provide the following flavor configurations for virtual CPU cores,
+main memory, physical disk storage, and virtual GPU type and memory:
 
 +---------------------------+--------------+---------+---------+-------------+------------------+
 |Flavor name                |vCPU cores    |Disk     |Memory   |vGPU         |Region            |
@@ -113,15 +111,15 @@ memory:
 +---------------------------+--------------+---------+---------+-------------+------------------+
 
 .. NOTE::
-  The L40s flavors are mainly provided for short lived instances through NAIC
+  The L40s flavors are mainly provided for short-lived instances through NAIC.
 
 Prebuilt images
 ---------------
 
-The NREC Team provides prebuilt images with the vGPU driver already installed. We
-strongly recommend using these, as vGPU drivers are not publicly available. These
-images become available to your project when you are granted access to the vGPU
-resources.
+The NREC Team provides prebuilt images with the vGPU driver already
+installed. We strongly recommend using these images, because vGPU
+drivers are not publicly available. The images become available to
+your project once you are granted access to vGPU resources.
 
 +------------------+-----------------------+
 | Distribution     | Image name            |
@@ -141,32 +139,34 @@ resources.
 vGPU type
 ---------
 
-Only the vGPU Compute Server type is available, so vGPU for graphics acceleration
-and visualization is not available.
+Only the vGPU Compute Server type is available. Graphics acceleration
+and visualization workloads are therefore not supported.
 
 
 vGPU software product version
 -----------------------------
 
-The current version of the NVIDIA Grid Software is 19 (driver 580 series). When
-the product version in the NREC infrastructure is upgraded, an upgrade of the
-software in the running instances may be required. We will provide information
-on how to upgrade running instances when necessary.
+The current version of the NVIDIA Grid Software is 19 (driver 580
+series). When the product version in the NREC infrastructure is
+upgraded, the software in running instances may also need to be
+upgraded. We will provide information on how to upgrade running
+instances when necessary.
 
 
-Testing basic vGPU funtionality
+Testing basic vGPU functionality
 -------------------------------
 
-When you login to your newly created vGPU instance, you can verify that the
-vGPU device is present:
+When you log in to your newly created vGPU instance, you can verify
+that the vGPU device is present:
 
 .. code-block:: console
 
   $ sudo lspci | grep -i nvidia
   06:00.0 VGA compatible controller: NVIDIA Corporation TU102GL [Quadro RTX 6000/8000] (rev a1)
 
-From this output it seems like you have got the whole PCIe card. However, running
-the vGPU software reveals that you have only got a partition of the card:
+From this output, it may look as though you have access to the entire
+PCIe card. However, running the vGPU software shows that you have
+access only to a partition of the card:
 
 .. code-block:: console
 
@@ -191,9 +191,9 @@ the vGPU software reveals that you have only got a partition of the card:
   |    0   N/A  N/A           58470      C   ...nux/forge-neo/venv/bin/python      17505MiB |
   +-----------------------------------------------------------------------------------------+
 
-Now that we have verified that the vGPU is available and ready for use, we
-are ready to install software that can utilize the accelerator. Only the drivers
-are preinstalled in the NREC provided images.
+Now that we have verified that the vGPU is available and ready for
+use, you can install software that uses the accelerator. Only the
+drivers are preinstalled in the NREC-provided images.
 
 
 Installation of CUDA libraries
@@ -202,10 +202,10 @@ Installation of CUDA libraries
 .. WARNING::
    Do not use the package repositories provided by NVIDIA to install CUDA libraries.
    The dependency chain in these repositories forces the installation of generic
-   NVIDIA display drivers witch removes the vGPU drivers provided by the NREC Team.
+   NVIDIA display drivers, which removes the vGPU drivers provided by the NREC Team.
    Only install drivers and driver updates provided by the NREC Team.
 
-Now head over to the download page on the NVIDIA DEVELOPER website and select **Platform and Tools** → **CUDA Toolkit**. 
+Go to the download page on the NVIDIA Developer website and select **Platform and Tools** → **CUDA Toolkit**.
 Select **Linux** → **x86_64** → *[Your distribution]* → *[Your version]* → **runfile (local)**.
 Download and install the package, installing only the CUDA libraries, excluding the driver,
 but including samples for this example:
@@ -216,36 +216,38 @@ but including samples for this example:
   $ chmod +x cuda_12.2.2_535.104.05_linux.run
   $ sudo ./cuda_12.2.2_535.104.05_linux.run --silent --no-drm --samples --toolkit
 
-After a while the installation is finished. Next step is to install a compiler
-and test one of the samples. For Alma Linux 8 we install the compiler with yum:
+Once the installation is complete, install a compiler and test one of
+the samples. For Alma Linux, install the compiler with DNF:
 
 .. code-block:: console
 
   $ dnf install -y gcc-c++
 
-In Ubuntu we use apt-get:
+On Ubuntu, use apt-get:
 
 .. code-block:: console
 
   $ apt-get install 'g++'
 
-Finally run some provided demo applications to verify the system.
+Finally, run the provided demo applications to verify the system.
 
 .. code-block:: console
 
   $ /usr/local/cuda/extras/demo_suite/deviceQuery
   $ /usr/local/cuda/extras/demo_suite/bandwidthTest
 
-The commands should both produce output showing it find a GPU device.
+Both commands should produce output showing that they found a GPU device.
 
-Leverage vGPU support for containers
-------------------------------
+Use vGPU with containers
+------------------------
 
-In order to leverage vGPU for containers, you need to install the `NVIDIA Container Toolkit`_.
-The NVIDIA Container Toolkit allows users to build and run GPU accelerated containers.
-The toolkit includes a container runtime library and utilities to automatically configure containers to leverage NVIDIA GPUs.
+To use vGPU with containers, you need to install the
+`NVIDIA Container Toolkit`_. The NVIDIA Container Toolkit allows users
+to build and run GPU-accelerated containers. The toolkit includes a
+container runtime library and utilities to automatically configure
+containers to use NVIDIA GPUs.
 
-Install with Apt
+Install with APT
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 1. Configure the production repository:
@@ -269,7 +271,7 @@ Install with Apt
 
    $ sudo apt-get install -y nvidia-container-toolkit
 
-Install with Yum or Dnf
+Install with YUM or DNF
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 1. Configure the production repository:
@@ -285,10 +287,11 @@ Install with Yum or Dnf
 
    $ sudo dnf install -y nvidia-container-toolkit
 
-Configure Docker to use Nvidia driver
+Configure Docker to use the NVIDIA runtime
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Configure the container runtime by using the nvidia-ctk command, and then restart the Docker daemon:
+Configure the container runtime by using the ``nvidia-ctk`` command,
+and then restart the Docker daemon:
 
 .. code-block:: console
 
@@ -297,7 +300,8 @@ Configure the container runtime by using the nvidia-ctk command, and then restar
 
 **Rootless mode:**
 
-To configure the container runtime for Docker running in Rootless mode, follow these steps:
+To configure the container runtime for Docker running in rootless
+mode, follow these steps:
 
 1. Configure the container runtime by using the nvidia-ctk command:
 
@@ -317,10 +321,12 @@ To configure the container runtime for Docker running in Rootless mode, follow t
 
    $ sudo nvidia-ctk config --set nvidia-container-cli.no-cgroups --in-place
 
-Running a Sample Workload with Docker and vGPU
+Run a sample workload with Docker and vGPU
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-After you install and configure the toolkit and install an NVIDIA GPU Driver, you can verify your installation by running a sample workload.
+After installing and configuring the toolkit and ensuring that an
+NVIDIA GPU driver is present, you can verify your installation by
+running a sample workload.
 
 * Run a sample CUDA container:
 
@@ -357,21 +363,20 @@ Your output should look similar to the following:
 Upgrading the instance drivers
 ------------------------------
 
-The drivers of the hypervisor (the physical host containing the GPU cards the
-instances utilizes) and those of the instances themselves, must correspond. Thus
-the instances must have new drivers installed whenever the host is upgraded. We
-attempt to minimize the number of such occurences, but for instance new kernels
-might require updated drivers from the hardware vendor. All our GOLD offerings
-have the up-to-date and correct version pre-installed, but any existing
-instances must be updated as well. When this is the case, the users of any such
-affected instance are notified and referred to this section for instructions on
-how to perform this action.
+The drivers on the hypervisor (the physical host containing the GPU
+cards used by the instances) and the drivers installed in the
+instances must match. When the host is upgraded, the instances may
+also need new drivers. We attempt to minimize the number of such
+occurrences, but new kernels may require updated drivers from the
+hardware vendor. All our GOLD offerings have the correct and up-to-
+date version preinstalled, but existing instances may also need to be
+updated. When that happens, users of affected instances are notified
+and referred to this section for instructions.
 
-In order to update or reinstall the vGPU drivers we need to determine
-the newest installed kernel and build the driver for this kernel
-version. Below are shell script snippets for Ubuntu and AlmaLinux,
-which you can simply cut and paste and run in your instance to make
-this work.
+To update or reinstall the vGPU drivers, we need to determine the
+newest installed kernel and build the driver for that kernel version.
+Below are shell script snippets for Ubuntu and Alma Linux, which you
+can copy and run in your instance.
 
 .. code-block:: bash
 
@@ -384,13 +389,13 @@ this work.
   # Clean up
   rm -f ./linux-grid-latest
 
-If driver installation fails due to already loaded nvidia kernel
-module(s), you can try to uninstall the existing driver first by using
+If driver installation fails because NVIDIA kernel modules are already
+loaded, you can try uninstalling the existing driver first by using
 the downloaded script with ``--uninstall``::
 
   ./linux-grid-latest --uninstall
 
-followed by a reboot. Then try the above shell snippet again to
+followed by a reboot. Then try the shell snippet above again to
 install the driver. After driver installation has completed, you may
 need to reboot the instance.
 
@@ -430,7 +435,7 @@ Checking license status and getting client token
 Status via nvidia-smi
 ~~~~~~~~~~~~~~~~~~~~~
 
-This is how you can check the NVIDIA gridd license status:
+You can check the NVIDIA ``nvidia-gridd`` license status as follows:
 
 .. code-block:: none
 
@@ -453,8 +458,8 @@ Example output if you do not have a valid license:
 Status via nvidia-gridd service
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Another way to check the license status is to look at the nvidia-gridd
-service:
+Another way to check the license status is to inspect the
+``nvidia-gridd`` service:
 
 .. code-block:: none
 
@@ -478,8 +483,8 @@ Example output if you do not have a valid license:
 Download client token
 ~~~~~~~~~~~~~~~~~~~~~
 
-If you do not have a client token then you can fetch it and restart
-nvidia-gridd service:
+If you do not have a client token, you can download one and restart
+the ``nvidia-gridd`` service:
 
 #. First set the region variable:
 
@@ -502,14 +507,14 @@ nvidia-gridd service:
 
      sudo systemctl status nvidia-gridd
 
-#. You can choose to wait for the nvidia-gridd service to recognize
-   there now is a valid token file or restart the service:
+#. You can either wait for the ``nvidia-gridd`` service to detect that
+   a valid token file is now present, or restart the service:
 
    .. code-block:: bash
 
      sudo systemctl restart nvidia-gridd
 
-   If all is okay, then the output could loook something like this:
+   If everything is working, the output could look something like this:
 
    .. code-block:: none
 
@@ -523,14 +528,14 @@ Known issues
 ------------
 
 * Drivers: you should use the official NREC vGPU images with preinstalled
-  drivers. These drivers must not be changed or updated without instructions
-  from the NREC Team. Specifically; never install stock NVIDIA Drivers found
-  on the NVIDIA web page or those drivers found in the CUDA repositories.
+   drivers. These drivers must not be changed or updated without instructions
+  from the NREC Team. Specifically, never install stock NVIDIA drivers from
+  the NVIDIA website or from the CUDA repositories.
   Those drivers do not support vGPU and will break the vGPU functionality.
   If you do not have access to the NREC vGPU images, please
   `contact support`_ and ask for access.
 
 * Starting more than one instance with vGPU at the same time might result
-  in some of them ending in an error state. This can be solved by deleting
-  them and try to starting again. We recommend only starting one at the
-  time to avoid this bug.
+  in some of them ending in an error state. You can usually resolve this by
+  deleting the affected instances and starting them again. To avoid this
+  issue, we recommend starting only one vGPU instance at a time.
