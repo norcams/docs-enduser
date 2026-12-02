@@ -1,25 +1,25 @@
-Resizing a Server
+Resizing a server
 =================
 
 Last changed: 2025-03-14
 
 .. contents::
 
-It is possible to resize a server (instance) by changing to a
-different flavor. This has some caveats and pitfalls, however. Be sure
-to have a backup of important data in case it goes wrong!
+You can resize a server (instance) by changing its flavor. However,
+this process has some caveats and risks. Be sure to back up important
+data before you begin.
 
 
 Caveats and Pitfalls
 --------------------
 
-Resizing can sometimes be unpredictable, and worst case is that the
-instance is destroyed and unrecoverable. Follow these simple policies
-for best results:
+Resizing can sometimes be unpredictable. In the worst case, the
+instance may be destroyed and cannot be recovered. Follow these
+guidelines for the best results:
 
 #. **Only within the same flavor class**
 
-   You can resize between flavors in the same class of flavors,
+   You can resize only between flavors in the same flavor class,
    e.g. between ``m1``, ``c1`` and ``d1`` flavors. Examples:
 
    - ``m1.small`` → ``m1.large``
@@ -28,34 +28,33 @@ for best results:
    - ``shpc.m1a.2xlarge`` → ``shpc.c1a.4xlarge``
    - ``shpc.m1a.2xlarge`` → ``shpc.m1ad1.2xlarge``
 
-   You can not resize between e.g. ``m1`` and ``shpc.m1a``.
+   You cannot resize between e.g. ``m1`` and ``shpc.m1a``.
 
-#. **The disk of the new flavor must be same size or larger**
+#. **The disk in the new flavor must be the same size or larger**
 
    An attempt to resize into a flavor with a smaller disk size will
    fail. The instance will be fine, but resizing will simply fail.
 
 #. **Do not resize vGPU instances**
 
-   Due to the nature of vGPU these instances can not be resized. Your
+   Due to the nature of vGPU, these instances cannot be resized. Your
    only option is to delete the existing vGPU instance and create a
-   new with a different flavor.
+   new one with a different flavor.
 
 #. **Do not leave the instance in VERIFY_RESIZE state**
 
-   The resize process involves two steps, where the last step is to
-   confirm or revert the resize. Instances that are being resized and
-   not yet confirmed or reverted should not be used in any form of
-   production. They will also interfere with NREC maintenance as they
-   cannot be migrated while in this state.
+   The resize process has two steps: resizing the instance, and then
+   confirming or reverting the change. Instances in ``VERIFY_RESIZE``
+   should not be used for production. They also interfere with NREC
+   maintenance because they cannot be migrated while in this state.
 
 
 How to Resize
 -------------
 
-The example shows how to resize from ``m1.small`` to
-``m1.large``. This will be fine as both flavors are in the ``m1``
-flavor set, and we're resizing to a larger disk (10GB → 20GB).
+The following example shows how to resize from ``m1.small`` to
+``m1.large``. This works because both flavors are in the ``m1``
+flavor set, and the resize is to a larger disk (10GB → 20GB).
 
 Via NREC Dashboard
 ~~~~~~~~~~~~~~~~~~
@@ -66,7 +65,7 @@ Via NREC Dashboard
       :align: center
       :alt: Instance Tab
 
-#. In the drop-down menu, select **Resize Instance**:
+#. From the drop-down menu, select **Resize Instance**:
    
    .. figure:: images/server-resize-02.png
       :align: center
@@ -79,13 +78,13 @@ Via NREC Dashboard
       :align: center
       :alt: Select flavor
 
-   The system will now use the original instance as an image when
-   creating a new instance using the new flavor, while backing up the
-   original instance.
+   The system now creates a resized instance based on the original
+   instance while keeping the original available until you confirm or
+   revert the operation.
 
-#. You now have the option to either confirm or revert the resize
-   operation. Log into the instance, check that it works. You should
-   be able to confirm that it is using the larger flavor.
+#. You can now either confirm or revert the resize. Log in to the
+   instance and verify that it works. You should also confirm that it
+   is using the larger flavor.
 
    If you want to *confirm* the resize, select **Confirm Resize/Migrate**:
 
@@ -100,7 +99,7 @@ Via NREC Dashboard
       :align: center
       :alt: Revert Resize/Migrate
 
-#. If you opted to confirm the resize, the instance is now resized:
+#. If you confirmed the resize, the instance is now resized:
 
    .. figure:: images/server-resize-06.png
       :align: center
@@ -109,9 +108,9 @@ Via NREC Dashboard
 Via OpenStack CLI
 ~~~~~~~~~~~~~~~~~
 
-The procedure is the same with OpenStack CLI:
+The procedure is similar when using the OpenStack CLI:
 
-#. We start with an instance of flavor ``m1.small``:
+#. Start with an instance of flavor ``m1.small``:
 
    .. code-block:: console
 
@@ -140,9 +139,9 @@ The procedure is the same with OpenStack CLI:
      | status    | VERIFY_RESIZE |
      +-----------+---------------+
 
-#. You now have the option to either confirm or revert the resize
-   operation. Log into the instance, check that it works. You should
-   be able to confirm that it is using the larger flavor.
+#. You can now either confirm or revert the resize. Log in to the
+   instance and verify that it works. You should also confirm that it
+   is using the larger flavor.
 
    If you want to *confirm* the resize, run:
 
@@ -156,7 +155,7 @@ The procedure is the same with OpenStack CLI:
 
      $ openstack server resize revert 12fe44f6-b9ca-4317-9626-9492a6d348f2
 
-#. If you opted to confirm the resize, the instance is now resized:
+#. If you confirmed the resize, the instance is now resized:
 
    .. code-block:: console
 
