@@ -1,4 +1,4 @@
-shared High-Performance Computing (sHPC)
+Shared high-performance computing (sHPC)
 ========================================
 
 Last changed: 2026-08-28
@@ -8,8 +8,8 @@ Last changed: 2026-08-28
 .. _apply for a project: http://request.nrec.no/
 .. _support page: support.html
 
-This document describes the shared High-performance computing (sHPC)
-service offering in NREC.
+This document describes the shared high-performance computing (sHPC)
+service in NREC.
 
 .. WARNING::
    **Instance disk robustness**
@@ -24,29 +24,28 @@ service offering in NREC.
    cannot afford to lose on central storage, i.e. in volumes.
 
 
-What's different
+How sHPC differs
 ----------------
 
-The sHPC service offering in NREC differs slightly from the normal
-services. The purpose is to offer flavors for compute or memory hungry
-workloads and isolate them from impacting workloads in the normal
+The sHPC service in NREC differs slightly from the standard services.
+Its purpose is to provide flavors for compute- or memory-hungry
+workloads and reduce their impact on workloads in the standard
 services.
 
-* sHPC workloads are still sharing resources in the same way as in
-  the normal services, albeit with much less overcommit ratios. This
-  ensures that the workloads in the sHPC service are guaranteed a
-  high degree of available resources even though there are no
-  dedicated resources. This leads to better resource utilization for
-  the NREC infrastructure.
+* sHPC workloads still share resources, as in the standard services,
+  but with much lower overcommit ratios. This gives workloads in the
+  sHPC service a high level of available resources without requiring
+  fully dedicated resources. It also improves overall resource
+  utilization in the NREC infrastructure.
 
-* The sHPC service has three flavor sets weighted for compute and
-  memory intensive workloads respectively. Read more about the available
-  flavors belov.
+* The sHPC service has three flavor sets optimized for compute-
+  intensive and memory-intensive workloads. Read more about the
+  available flavors below.
 
-* Continuous uptime is not provided in sHPC service because the
-  instances have their hard drive located locally on the hypervisors.
-  Instances will be taken down in planned maintainance windows, scheduled
-  for the second Tuesday of the month.
+* Continuous uptime is not guaranteed in the sHPC service because
+  instance disks are stored locally on the hypervisors. Instances will
+  be shut down during planned maintenance windows, scheduled for the
+  second Tuesday of the month.
 
 
 These are the key differences in the NREC infrastructure for sHPC
@@ -55,29 +54,29 @@ instances compared to normal instances:
 +---------------------------------+---------------------------------+
 | sHPC                            | Normal                          |
 +=================================+=================================+
-| AMD EPYC processors, 2nd gen    | Various model and generation    |
-| or newer.                       | Intel processors.               |
+| AMD EPYC processors, 2nd gen    | Various Intel processor models  |
+| or newer.                       | and generations.                |
 +---------------------------------+---------------------------------+
-| Slight overcommitment of        | Resources such as CPU and memory|
-| CPU and memory for best         | are overcommitted, as workloads |
-| resorce utilization             | usually don't use more than a   |
+| Slight overcommitment of CPU    | Resources such as CPU and memory|
+| and memory for better resource  | are overcommitted, as workloads |
+| utilization                     | usually don't use more than a   |
 |                                 | fraction of the given resources.|
 +---------------------------------+---------------------------------+
-| Maintainance windows forcing    | No scheduled downtime for       |
-| instances to be shut down       | instances.                      |
-| while the NREC team performs    |                                 |
-| upgrades on the hypervisors.    |                                 |
+| Maintenance windows during      | No scheduled downtime for       |
+| which instances are shut down   | instances.                      |
+| while the NREC team upgrades    |                                 |
+| the hypervisors.                |                                 |
 +---------------------------------+---------------------------------+
 
 
 Getting Access
 --------------
 
-Please use the normal form to `apply for a project`_ and apply for a
-shared project, then check the box "Need access to shared HPC" in
-order to gain access to the sHPC flavors. If you already have a shared
-project, please use the normal support channels as described on our
-`support page`_ in order to apply for access.
+Use the standard form to `apply for a project`_ and request a shared
+project. Then select the "Need access to shared HPC" option to gain
+access to the sHPC flavors. If you already have a shared project, use
+the normal support channels described on our `support page`_ to
+request access.
 
 
 Flavors
@@ -92,10 +91,10 @@ The sHPC flavors are divided into three categories:
 +------------+-------------------+---------------------------+
 |``shpc.c1a``|BGO, OSL           |Compute intensive workloads|
 +------------+-------------------+---------------------------+
-|``shpc.r1a``|BGO, OSL           |Memory intensive worklads  |
+|``shpc.r1a``|BGO, OSL           |Memory-intensive workloads |
 +------------+-------------------+---------------------------+
 
-In addition, we have the following disk optimized flavor sets. These
+In addition, we have the following disk-optimized flavor sets. These
 use local NVMe or SSD storage on the hypervisor:
 
 +--------------+---------+---------------------------+
@@ -118,9 +117,9 @@ use local NVMe or SSD storage on the hypervisor:
 |``shpc.c1ad4``|2000 GB  |Compute intensive workloads|
 +--------------+---------+---------------------------+
 
-The disk optimized flavors are identical to their «m1a» and «c1a»
-counterparts, except for the OS disk size. The disk optimized flavors
-are only available by request.
+The disk-optimized flavors are identical to their ``m1a`` and ``c1a``
+counterparts, except for the OS disk size. The disk-optimized flavors
+are available only on request.
 
 Detailed information about the sHPC flavors:
 
@@ -154,6 +153,6 @@ Detailed information about the sHPC flavors:
 |``shpc.r1a.16xlarge``| 64         |512 GiB|by request only|
 +---------------------+------------+-------+---------------+
 
-The therm vCPU refers to physical threads, which is two pr physical
-CPU core. So, 64 vCPUs translates into 32 physical, multithreaded real
-CPU cores.
+The term vCPU refers to physical threads, with two threads per
+physical CPU core. For example, 64 vCPUs correspond to 32 physical CPU
+cores with multithreading enabled.
