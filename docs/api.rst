@@ -1,5 +1,5 @@
-OpenStack API and CLI (command line interface)
-==============================================
+OpenStack API and CLI
+=====================
 
 Last changed: 2025-04-09
 
@@ -7,14 +7,13 @@ Last changed: 2025-04-09
 
 .. _access: https://access.nrec.no
 
-You will get a password when you do the initial first login
-(see :doc:`login`). Please make sure you write this down for later
-use.
+You will receive an API password when you log in for the first time
+(see :doc:`login`). Be sure to store it for later use.
 
-If you were an early adopter or forgot your password, you can
-reset your password by clicking on "Reset API password" on access_ page.
+If you were an early adopter or have forgotten your password, you can
+reset it by clicking **Reset API password** on the `access`_ page.
 
-OpenStack Command Line Interface (CLI)
+OpenStack command-line interface (CLI)
 --------------------------------------
 
 .. _OpenStackClient: https://docs.openstack.org/python-openstackclient/yoga/
@@ -24,11 +23,11 @@ Installing the CLI tools
 
 .. _DNS service: dns.html
 
-Before using the command line tools, they need to be installed. A
-relatively recent version of the command line tools are available
-natively on some Linux distributions. There are also versins available for
-other operating systems like Apple OS X and Microsoft Windows. Please
-check documentation at OpenStack: `OpenStackClient`_ for more information.
+Before using the command-line tools, you need to install them.
+Relatively recent versions are available natively on some Linux
+distributions. Versions are also available for other operating
+systems, such as macOS and Microsoft Windows. See the OpenStack
+documentation for more information: `OpenStackClient`_.
 
 **Fedora Linux**
   Installing on Fedora is simple, using the native package manager:
@@ -86,8 +85,8 @@ Using the CLI tools
 .. _access.nrec.no: https://access.nrec.no/
 .. _Feide identity: https://www.feide.no/
 
-After you receive your password for API access you can use the OpenStack
-command line interface (OpenStack CLI) to test the access.
+After you receive your API password, you can use the OpenStack
+command-line interface (OpenStack CLI) to test access.
 
 Create a :file:`keystone_rc.sh` file:
 
@@ -104,27 +103,28 @@ Create a :file:`keystone_rc.sh` file:
   export OS_INTERFACE=public
   export OS_NO_CACHE=1
 
-The above is a template. Replace the following:
+The above is a template. Replace the following values:
 
-* Replace *<feide-id>* with your `Feide identity`_, e.g. "username\@uio.no".
-* Replace *<project>* with the project name,
-  e.g. "DEMO-username.uio.no"
+* Replace *<feide-id>* with your `Feide identity`_, for example
+  ``username@uio.no``.
+* Replace *<project>* with the project name, for example
+  ``DEMO-username.uio.no``.
 * Replace *<password>* with the API password that you got when `first
-  logging in`_, or create a new API passord by visiting
-  `access.nrec.no`_ and clicking on "Reset API password"
-* Replace *<region>* with either "osl" or "bgo", whichever you want to
-  use.
+  logging in`_, or create a new API password by visiting
+  `access.nrec.no`_ and clicking **Reset API password**.
+* Replace *<region>* with either ``osl`` or ``bgo``, depending on
+  which region you want to use.
 
-This file :file:`keystone_rc.sh` contains your API password, and
-should be protected. At a minimum, make sure that you are the only one
-with read and write access:
+This :file:`keystone_rc.sh` file contains your API password and should
+be protected. At a minimum, make sure that only you have read and
+write access to it:
 
 .. code-block:: console
 
   $ chmod 0600 keystone_rc.sh
 
-When this file has been created, you should be able to source it and
-run openstack commands:
+Once this file has been created, you should be able to source it and
+run OpenStack commands:
 
 .. code-block:: console
 
@@ -136,22 +136,23 @@ run openstack commands:
   | 5a102c14-83fd-4788-939e-bb2e635e49de | test | ACTIVE | public=158.39.77.147 | Fedora 24  |
   +--------------------------------------+------+--------+----------------------+------------+
 
-Read more about the OpenStack CLI at http://docs.openstack.org/cli-reference/
+Read more about the OpenStack CLI in the OpenStack CLI reference:
+http://docs.openstack.org/cli-reference/
 
 Secure password alternatives
-\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-If you do not want to enter your clear text password into a file, even when
-secured as described above, there is the alternative of using the operating
-systems keychain where available. The different OS', distributions and releases
-implements a wide variety of keychains and tools. It is impossible to accurately
-describe the necessary steps for all of those, so this is mainly left as an
-excersise for our users. But below is two examples, and maybe one of these will
-fit, or is close enough to enable you to set this up in your environment.
+If you do not want to store your password in plain text in a file,
+even if it is protected as described above, you can use the operating
+system keychain where available. Different operating systems,
+distributions, and releases provide a wide variety of keychains and
+tools. It is not practical to document the exact steps for all of
+them, so the examples below are intended as starting points that you
+can adapt to your environment.
 
 
-Mac OS
-''''''
+macOS
+'''''
 
 Run this command:
 
@@ -159,8 +160,8 @@ Run this command:
 
   $ security add-generic-password -U -a ${USER} -D "environment variable" -s NREC_OPENSTACK_API_KEY -w “secret"
 
-... and then replace the `OS_PASSWORD` line in the *keystone_rc.sh* file (line 3
-in the template above) with:
+... and then replace the ``OS_PASSWORD`` line in :file:`keystone_rc.sh`
+(line 3 in the template above) with:
 
 .. code-block:: bash
 
@@ -170,8 +171,8 @@ in the template above) with:
 Linux
 '''''
 
-Install ``libsecret``/``libsecret-tools`` or whichever package provides the
-`secret-tool` command.
+Install ``libsecret`` / ``libsecret-tools``, or whichever package
+provides the ``secret-tool`` command.
 
 Run this command:
 
@@ -179,8 +180,8 @@ Run this command:
 
   $ secret-tool store --label="NREC_OPENSTACK_API_KEY" password NREC_OPENSTACK_API_KEY
 
-... and then replace the `OS_PASSWORD` line in the *keystone_rc.sh* file (line 3
-in the template above) with:
+... and then replace the ``OS_PASSWORD`` line in :file:`keystone_rc.sh`
+(line 3 in the template above) with:
 
 .. code-block:: bash
 
@@ -188,6 +189,6 @@ in the template above) with:
 
 
 .. NOTE::
-   This is just examples and may not be exactly correct in your specific
-   environment. But it ought to be precise enough to enable you to get the
-   specifics suitable for your environment.
+   These are only examples and may not be exactly correct for your
+   environment. However, they should be precise enough to help you
+   find the right approach for your setup.
