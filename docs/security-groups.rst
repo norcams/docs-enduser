@@ -1,6 +1,6 @@
 .. |date| date::
 
-Working with Security Groups
+Working with security groups
 ============================
 
 Last changed: |date|
@@ -12,29 +12,27 @@ Last changed: |date|
 .. _CIDR Calculator IPv6: https://www.vultr.com/resources/subnet-calculator-ipv6/
 .. _CIDR Calculator IPv4: https://www.vultr.com/resources/subnet-calculator/
 
-Security groups is an essential tool to understand in order for you to
-ensure the security and integrity of your instances, as well as making
-your application work correctly and as intended. This document
-attempts to explain what security groups are and how they work. We
-provide practical examples that you can use in your projects on NREC.
+Security groups are an essential concept to understand if you want to
+ensure the security and integrity of your instances while making your
+application work as intended. This document explains what security
+groups are, how they work, and provides practical examples that you can
+use in your NREC projects.
 
 
-What is a Security Group?
+What is a security group?
 -------------------------
 
-The very short answer to this question is that a security group is a
-firewall. A security group contains a number of rules that define
-which traffic is allowed into (ingress) and out from (egress) your
-virtual machines (instances). The rules within a security group may
-allow only a single IP address/port combination, or they may open up
-completely and thereby negating the effect and protection of a
-firewall. It is utterly important that you understand what your
-security groups and the rules do and how they work, in order to
-properly secure your instances and applications.
+The short answer is that a security group is a firewall. A security
+group contains rules that define which traffic is allowed into
+(ingress) and out of (egress) your virtual machines (instances). These
+rules can be narrow and specific, such as allowing traffic only from a
+single IP address to a single port, or so broad that they effectively
+remove the protection the firewall provides. It is important to
+understand what your security groups and rules do so that you can
+secure your instances and applications properly.
 
-Traffic to and from instances in NREC is by default completely
-closed. It is only by creating security groups and applying them that
-traffic is allowed to flow to and from the instances.
+By default, traffic to and from instances in NREC is blocked. Traffic
+is allowed only when you create and apply security groups.
 
 
 Script snippets to create common security groups
@@ -42,7 +40,7 @@ Script snippets to create common security groups
 
 .. _OpenStack API and CLI (command line interface): api.html
 
-You may use the following bash script snippets to quickly create
+You can use the following Bash script snippets to quickly create
 commonly used security groups:
 
 +----------------------------+----------------------------------------------+-------------------------------------------------------------------------------------------------+
@@ -59,25 +57,25 @@ commonly used security groups:
 
 In all cases:
 
-* Review the script before running it! Make sure that it does what you
-  want and expect
+* Review the script before running it, and make sure that it does what
+  you want and expect.
 
 * The scripts assume that you have a working CLI environment, see
-  `OpenStack API and CLI (command line interface)`_
+  `OpenStack API and CLI (command line interface)`_.
 
 * If the security group is needed in both regions, you must run the
-  script for each region
+  script once for each region.
 
 
-The "default" Security Group
+The "default" security group
 ----------------------------
 
-A newly created project in NREC will have a security group called
-"default". This security group is unique for this project, and all
-project will have a security group called "default". This security
-group cannot be deleted. To find it in the dashboard GUI, navigate
-to **Project** -> **Network** -> **Security Groups** and click on
-it. This security group contains four rules:
+A newly created project in NREC includes a security group called
+``default``. This security group is unique to the project, and every
+project has its own ``default`` group. This security group cannot be
+deleted. To find it in the dashboard, navigate to **Project** ->
+**Network** -> **Security Groups** and click it. This security group
+contains four rules:
 
 .. figure:: images/security-groups-default.png
    :align: center
@@ -85,7 +83,7 @@ it. This security group contains four rules:
 
 ----------------------------------------------------------------------
 
-In order to view the same using the CLI, issue these commands:
+To view the same information with the CLI, run these commands:
 
 .. code-block:: console
 
@@ -106,9 +104,9 @@ In order to view the same using the CLI, issue these commands:
   | 9193943c-6ee2-4a80-8eed-a97dae9f5244 | None        | IPv4      | 0.0.0.0/0 |            | egress    | None                                 |
   +--------------------------------------+-------------+-----------+-----------+------------+-----------+--------------------------------------+
 
-As we can see, the "default" security group contains two **egress**
-(outgoing traffic) rules and two **ingress** rules (incoming
-traffic). We will discuss the egress rules first.
+As we can see, the ``default`` security group contains two **egress**
+(outgoing traffic) rules and two **ingress** rules (incoming traffic).
+We will discuss the egress rules first.
 
 Egress Rules (outgoing traffic)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -116,43 +114,45 @@ Egress Rules (outgoing traffic)
 The two egress rules do exactly the same, but one of them targets IPv4
 and the other targets IPv6. They open up the firewall completely, as
 we can see clearly in the dashboard by the use of the word **Any**,
-but remember the this is outgoing traffic, i.e. from the instance to
+but remember that this is outgoing traffic, i.e. from the instance to
 the outside world.
 
-While the dashboard simplifies this by using the word **Any** for the
-protocol, port range and IP range, the CLI offers the same by having
-**None** for protocol, not defining any port range and using the CIDR_
-notations **0.0.0.0/0** and **::/0** for the IP range. More about
-using CIDR notations later.
+The dashboard represents this with the word **Any** for protocol, port
+range, and IP range. In the CLI, the same meaning is expressed by
+using **None** for protocol, leaving the port range unset, and using
+the CIDR_ notations **0.0.0.0/0** and **::/0** for the IP range. More
+about CIDR notation later.
 
 Ingress Rules (incoming traffic)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-As we can see, the ingress rules opens up in the same way as the
+As we can see, the ingress rules open up in the same way as the
 egress rules. However, this is mitigated by the **Remote Security
 Group** value applied to the ingress rules. This limits the rules such
-that they only apply to instances that has applied the listed remote
+that they only apply to instances that have applied the listed remote
 security group.
 
-In case of the "default" security group, the remote security group
-listed is itself. You can see this in the dashboard as it is listed by
-name. In the CLI, we see that the ID of the remote security group in
-the ingress rules matches the ID of the "default" security group.
+In the case of the ``default`` security group, the remote security
+group listed is the group itself. You can see this in the dashboard,
+where it is listed by name. In the CLI, we see that the ID of the
+remote security group in the ingress rules matches the ID of the
+``default`` security group.
 
 Summary
 ~~~~~~~
 
-In summary, the "default" security group does the following:
+In summary, the ``default`` security group does the following:
 
-* All outgoing traffic is allowed. The instance may initiate contact
-  and communicate with any host on the internet, on any port using any
-  protocol
+* All outgoing traffic is allowed. The instance can initiate
+  connections and communicate with any host on the internet, on any
+  port, using any protocol.
 
 * All incoming traffic is allowed from other instances within the same
-  project, if they also have the "default" security group applied.
+  project, provided that those instances also have the ``default``
+  security group applied.
 
 In short, this security group allows the instances to communicate with
-hosts on the internet as long as the traffic is initiated from the
+hosts on the internet as long as the connection is initiated from the
 inside, and to communicate freely with each other:
 
 .. figure:: images/security-groups-default-02.png
@@ -164,13 +164,13 @@ inside, and to communicate freely with each other:
    the outside is blocked, while outgoing traffic and all
    inter-instance traffic is allowed.
 
-Our recommendations about the "default" security group are:
+Our recommendations for the ``default`` security group are:
 
-* Don't change anything about this security group. Leave it intact
+* Do not change this security group. Leave it intact.
 
 * Apply this security group on all your instances unless there are
   special security concerns, specifically regarding the egress rules
-  which you may want to tighten
+  which you may want to tighten.
 
 Most instances will run services that require additional firewall
 rules. Our recommendation is to create new security groups with the
@@ -181,14 +181,13 @@ group.
 Understanding CIDR notations
 ----------------------------
 
-For the gritty details about CIDR see `CIDR (Wikipedia)`_. In short,
-CIDR notation is a way to specify a set of consecutive IP addresses
-(i.e. an "IP block") in a standardized way, via a compact
-representation of an IP address and its associated network mask. In
-order to fully understand this a deep dive into IPv4 and IPv6 address
-masking using binary numbers is required. This is beyond the scope of
-this document. We will try to explain this more superficially. This is
-an example of a IPv4 blocks using CIDR:
+For the full details of CIDR, see `CIDR (Wikipedia)`_. In short, CIDR
+notation is a compact way to represent a consecutive range of IP
+addresses (an "IP block") using an IP address and a network mask.
+Fully understanding CIDR requires some knowledge of IPv4 and IPv6
+address masking in binary, which is beyond the scope of this
+document. Here we explain it at a high level. The following are
+examples of IPv4 blocks written in CIDR notation:
 
 +------------------------+-----------------------------------------------------------------------+
 | ``0.0.0.0/0``          | All IPv4 addresses in the known universe                              |
@@ -202,9 +201,9 @@ an example of a IPv4 blocks using CIDR:
 | ``192.168.100.200/32`` | The single IPv4 address ``192.168.100.200``                           |
 +------------------------+-----------------------------------------------------------------------+
 
-The important thing to understand is that the last number designates
-the size of the block. The larger the number, the smaller the
-block. CIDR notation applies to IPv6 as well:
+The important point is that the last number indicates the size of the
+block. The larger the number, the smaller the block. CIDR notation
+applies to IPv6 as well:
 
 +---------------------------------------+--------------------------------------------------------+
 | ``::/0``                              |All IPv6 addresses in the known universe                |
@@ -228,8 +227,8 @@ block. CIDR notation applies to IPv6 as well:
 | ``2001:db8:a:b:c:d:e:100/128``        |The single IPv6 address ``2001:db8:a:b:c:d:e:100``      |
 +---------------------------------------+--------------------------------------------------------+
 
-The actual number of IPv6 addresses that the ranges contain is so large
-we have omitted them from this list.
+The number of IPv6 addresses in these ranges is so large that we have
+omitted it from this list.
 
 .. IMPORTANT::
    When you wish to specify a single IP address, be careful when using
@@ -242,9 +241,9 @@ we have omitted them from this list.
    means that ``129.240.12.61/0`` will be interpreted as ``0.0.0.0/0`` for
    IPv4. The same applies to IPv6.
 
-When unsure about what range of addresses that a CIDR notation
-contains, visit a CIDR Calculator to make sure. There are many of them
-on the internet, but here are a couple of suggestions:
+If you are unsure which address range a CIDR block contains, use a
+CIDR calculator to verify it. There are many available on the
+internet, but here are a couple of suggestions:
 
 * `CIDR Calculator IPv4`_
 * `CIDR Calculator IPv6`_
@@ -267,8 +266,8 @@ creating security group rules.
 | ``2001:700:200::/48``      | IPv6        | Entire UiB network           |
 +----------------------------+-------------+------------------------------+
 
-In addition, the login services at UiO and UiB is also useful to know
-when creating security group rules:
+In addition, the login services at UiO and UiB are also useful to know
+about when creating security group rules:
 
 **UiO login hosts**
   * IPv4:
@@ -286,9 +285,9 @@ when creating security group rules:
   * IPv6: ``2001:700:200:13::204/128``
 
 IP ranges in NREC may change as more blocks are added. You can list
-the NREC subnets (CIDR addresses) with these commands, that shows the
-subnets in the **IPv6** and **dualStack** networks. This is region
-specific, example is for the OSL region:
+the NREC subnets (CIDR blocks) with the following commands, which show
+the subnets in the **IPv6** and **dualStack** networks. The output is
+region-specific; the following example is from the OSL region:
 
 .. code-block:: console
 
@@ -316,23 +315,22 @@ specific, example is for the OSL region:
 Creating a Security Group
 -------------------------
 
-In order to create a new security group using the dashboard, navigate
+To create a new security group using the dashboard, navigate
 to **Project** -> **Network** -> **Security Groups**:
 
 .. figure:: images/security-groups-create-01.png
    :align: center
    :alt: Dashboard - Project -> Network -> Security Groups
 
-Click on **Create Security Group** and the following dialog window
-appears:
+Click **Create Security Group**. The following dialog appears:
 
 .. figure:: images/security-groups-create-02.png
    :align: center
    :alt: Create Security Group
 
-You have to give the new security group a name, and optionally a
-description. After creating the security group, you are redirected to
-the page in which you will create and edit its rules:
+Give the new security group a name and, optionally, a description.
+After creating the security group, you are redirected to the page
+where you can create and edit its rules:
 
 .. figure:: images/security-groups-create-03.png
    :align: center
@@ -340,7 +338,7 @@ the page in which you will create and edit its rules:
 
 ----------------------------------------------------------------------
 
-In order to create a security group using the CLI, use the command
+To create a security group using the CLI, use the command
 ``openstack security group create``:
 
 .. code-block:: console
@@ -359,7 +357,7 @@ is allowed. You may wish to edit or delete these two rules.
 Adding Rules
 ------------
 
-In order to add security group rules, navigate to the security group
+To add security group rules, navigate to the security group
 that you wish to edit and click **Add Rule**:
 
 .. figure:: images/security-groups-add-rule-01.png
@@ -378,8 +376,8 @@ login.uio.no:
   login-2fa-azure.uio.no has IPv6 address 2001:700:100:8070::36
   login-2fa-azure.uio.no has IPv6 address 2001:700:100:8071::52
 
-As we can see, login.uio.no is actually two hosts. In order to future
-proof our security group wrt. changes to the login sercice, we should
+As we can see, login.uio.no is actually two hosts. In order to future-
+proof our security group with respect to changes in the login service, we should
 allow traffic from these subnets that are specifically used for login
 hosts at UiO:
 
@@ -421,7 +419,7 @@ the IPv6 CIDR addresses in the **CIDR** field:
    :alt: Add second ICMP/IPv6 security group rule
 
 For the SSH rules, we repeat the steps for ICMP, except choosing "SSH"
-in the **Rule** drop-down menu (example for the first Ipv4 CIDR
+in the **Rule** drop-down menu (example for the first IPv4 CIDR
 address):
 
 .. figure:: images/security-groups-add-rule-03.png
@@ -436,8 +434,8 @@ After creating all rules, it should look like this:
 
 ----------------------------------------------------------------------
 
-Creating security group rules can also be done using CLI. First we
-list our security groups:
+You can also create security group rules using the CLI. First, we list
+our security groups:
 
 .. code-block:: console
 
@@ -504,12 +502,12 @@ for inspection:
 Remote Security Group
 ~~~~~~~~~~~~~~~~~~~~~
 
-When creating a security group rule we have the option of using a
-security group as remote, instead of a CIDR address. This can be
+When creating a security group rule, you can use another security
+group as the remote source instead of a CIDR address. This can be
 particularly useful for internal communication between instances in
-the same project running different layers of an application. As
-instances are deleted and recreated, they will have a different set of
-IP addresses. Using CIDR addresses in this situation can present a
+the same project that run different layers of an application. As
+instances are deleted and recreated, they receive different IP
+addresses. Using CIDR addresses in this situation can present a
 maintenance challenge.
 
 We have already seen use of remote security groups when we discussed
@@ -521,7 +519,7 @@ applied. However, for extra security you may want to opt out of the
 "default" security group and specify a narrower window of
 communication between instances.
 
-The remote security group will work regardless it the hosts have a
+A remote security group works whether the hosts have a
 private IPv4 address (i.e. the "IPv6" network) or they have a public
 IPv4. There are a couple of limitations when using a security group as
 remote:
@@ -535,19 +533,19 @@ Consider the following situation:
    :align: center
    :alt: Database-web-server hypothetical
 
-In this hypothetical scenario we have three web servers that uses two
-database servers as backend. In order to protect the infrastructure we
+In this hypothetical scenario, we have three web servers that use two
+database servers as backends. In order to protect the infrastructure, we
 want to restrict communication as follows:
 
 #. The web servers are exposed to the internet via port 443 (HTTPS)
 
 #. The database servers are not exposed on the internet at all
 
-#. There should be intercommunication between the database servers and
+#. Communication should be allowed between the database servers and
    the web servers. The database servers should allow traffic over the
-   database port from the web servers and nothing else
+   database port from the web servers and nothing else.
 
-We can solve the last problem by using a security group as remote. In
+We can solve the last problem by using a security group as the remote source. In
 our hypothetical scenario, we already have security groups for the
 database and web servers:
 
@@ -566,8 +564,8 @@ group, using the "web" security group as remote:
    :alt: Database-web-server security group new rule
 
 We select "Security Group" as our **Remote** instead of CIDR, which is
-the default. We then select the "web" security group as the
-remote. The security group rules now contains this new rule:
+the default. We then select the "web" security group as the remote.
+The security group rules now contain this new rule:
 
 .. figure:: images/security-groups-remote-04.png
    :align: center
@@ -575,8 +573,9 @@ remote. The security group rules now contains this new rule:
 
 ----------------------------------------------------------------------
 
-Creating a security group rule that uses another security group as
-remote can also be done using CLI. First, we list our security groups:
+Creating a security group rule that uses another security group as the
+remote source can also be done using the CLI. First, we list our
+security groups:
 
 .. code-block:: console
 
@@ -677,14 +676,14 @@ Deleting a Security Group
 
 To delete a security group using the dashboard, navigate
 to **Project** -> **Network** -> **Security Groups**. Use the menu on
-the right of the security group you want to delete an select **Delete
-Security Group**:
+the right of the security group you want to delete and select
+**Delete Security Group**:
 
 .. figure:: images/security-groups-delete-group-01.png
    :align: center
    :alt: Click on "Delete Rule"
 
-Optionally, you can mask the security group using radio buttons to the
+Optionally, you can mark the security group using the radio buttons to the
 left and click **Delete Security Groups**. This is faster if you want
 to delete several security groups simultaneously.
 
@@ -728,8 +727,8 @@ To delete a security group using the CLI:
 Apply or Remove Security Groups
 -------------------------------
 
-A security group is meaningless unless applied to one or more virtual
-machines (instances). In order to apply or remove security groups from
+A security group has no effect unless it is applied to one or more
+virtual machines (instances). To apply or remove security groups from
 an instance, navigate to **Project** -> **Compute** -> **Instances**,
 and select **Edit Security Groups** from the drop-down menu for the
 instance:
@@ -749,8 +748,8 @@ the **+** and **-** buttons, and click **Save**:
 
 ----------------------------------------------------------------------
 
-Adding and removing security groups from a server can also be done
-using the CLI. First, we list our servers and security groups:
+You can also add and remove security groups from a server using the
+CLI. First, we list our servers and security groups:
 
 .. code-block:: console
 
@@ -807,7 +806,7 @@ removing the "SSH and ICMP" security group from the server "test":
 
   $ openstack server remove security group test 'SSH and ICMP'
 
-As with most Openstack commands, we can use either the ID or the name
+As with most OpenStack commands, we can use either the ID or the name
 when specifying security groups and instances.
 
 
