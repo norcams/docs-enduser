@@ -9,15 +9,20 @@ NREC flavors
 .. _Virtual GPU Accelerated instance (vGPU): vgpu.html
 .. _support: support.html
 
-The NREC Team provides many different flavors depending on use case and pricing. They generally follow the project type. The naming follows broadly:
+The NREC team provides a range of flavors based on use case and
+pricing. Flavor availability generally depends on the project type.
+The naming scheme broadly follows this pattern:
 
-- *m*: General purpose
-- *c*: CPU intensive
-- *d*: Disk intensive
-- *r* RAM intensive
-- win*: Disk intensive, Windows
+- ``m``: General-purpose
+- ``c``: CPU-intensive
+- ``d``: Disk-intensive
+- ``r``: RAM-intensive
+- ``win``: Windows, disk-intensive
 
-You can see which flavors are available in your project in the Dasboard when creating an instance: Instances -> Lanuch Instance -> Flavor * , or using the CLI (here, sorted by RAM):
+You can see which flavors are available in your project in the
+Dashboard when creating an instance: **Instances** → **Launch
+Instance** → **Flavor**. You can also list them with the CLI, for
+example sorted by RAM:
 
 .. code-block:: console
    openstack flavor list --all --sort-column RAM
@@ -94,14 +99,15 @@ Personal
 Shared
 ------
 
-See the `shared High-Performance Computing (SHPC)`_ pages.
+See the `shared High-Performance Computing (sHPC)`_ documentation.
 
 Virtual GPU
 -----------
 
-See `Virtual GPU Accelerated instance (vGPU)`_.
+See the `Virtual GPU Accelerated instance (vGPU)`_ documentation.
 
 Custom
 ------
 
-We additionally maintain custom flavors and hardware based on special needs. Please contact us on `support`_ for any inquiries.
+We also maintain custom flavors and hardware for special needs. Please
+contact us via `support`_ for questions or requests.
