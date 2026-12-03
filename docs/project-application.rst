@@ -4,32 +4,35 @@ Project application
 Demo projects
 -------------
 
-On first login at `access.nrec.no`_ with Feide credentials you are
-automatically allocated a **demo project**. This is not applied for —
-it is created automatically. Demo projects have a fixed default quota
-that cannot be altered and instances with a maximum lifetime of 90 days.
+When you first log in to `access.nrec.no`_ with your Feide
+credentials, you are automatically assigned a **demo project**. You do
+not need to apply for this project; it is created automatically. Demo
+projects have a fixed default quota that cannot be changed, and their
+instances have a maximum lifetime of 90 days.
 
 .. _access.nrec.no: https://access.nrec.no/
 
 Applying for additional projects
 --------------------------------
 
-If you need additional resources or a project in which you wish to
-collaborate with other users, you can apply for different types of
-projects at `request.nrec.no`_.
+If you need additional resources or want to collaborate with other
+users, you can apply for different types of projects at
+`request.nrec.no`_.
 
 .. _request.nrec.no: https://request.nrec.no
 
 * **Personal projects**: Single-user projects. Personal projects are
-  always provided a 'small' quota, unless a valid justification is
+  usually provided a ``small`` quota, unless a valid justification is
   provided.
 
-* **Shared projects**: Multi-user projects. Users can be added or removed at any time. Quotas are
-  specified per project and adjusted by contacting support.
+* **Shared projects**: Multi-user projects. Users can be added or
+  removed at any time. Quotas are assigned per project and can be
+  adjusted by contacting support.
 
-* **vGPU projects**: GPU-assisted compute for accelerated desktops,
+* **vGPU projects**: GPU-accelerated compute for accelerated desktops,
   AI/ML workloads, and other GPU-accelerated tasks. Quotas are per
-  vGPU instance and multiplied by the requested count. See
+  vGPU instance and multiplied by the number of requested instances.
+  See
   `Virtual GPU Accelerated instance (vGPU) <vgpu.html>`_ for
   details.
 
@@ -96,21 +99,20 @@ Quota definitions
 ~~~~~~~~~~~~~~~~~
 
 **Instances**
-  The total number of instances possible to create in a project.
+  The total number of instances that can be created in a project.
 
 **vCPU**
-  The number of processors (vCPU) available to an instance.
+  The total number of virtual CPUs available within a project.
 
 **Memory**
-  The amount of memory availble to an instance.
+  The total amount of memory available within a project.
 
 **Number of volumes**
-  In NREC, block storage is called volume. The number indicates how many
-  volumes are available in a project.
+  In NREC, block storage is provided as volumes. The number indicates
+  how many volumes are available in a project.
 
 **Volume size**
   The total size of all volumes in a project.
 
 **Volume snapshots**
-  The total number of snapshots of all volumes in a project.
-
+  The total number of volume snapshots allowed in a project.
