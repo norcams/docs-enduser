@@ -7,50 +7,54 @@ Last changed: |date|
 
 .. contents::
 
-Instead of using our GOLD images, you may create an image directly by uploading your own cloud image in raw or QCOW2 format. This may be used as the base for your instances.
+Instead of using our GOLD images, you can create an image by uploading
+your own cloud image in raw or QCOW2 format. You can then use this
+image as the base for your instances.
 
 Upload an image
 ---------------
 
 #. Log in to the dashboard
 
-#. Select the appropriate project from the drop down menu at the top left
+#. Select the appropriate project from the drop-down menu at the top left
 
-#. On the Project tab -> Compute tab ->  Images category
+#. In the Project section, go to Compute -> Images
 
 #. Click Create Image
 
-#. The Create An Image dialog box appears
+#. The Create Image dialog box appears
 
 #. Enter the following values:
 
    +-------------------+----------------------------------------------------------------------+
    | Property          | Description                                                          |
    +===================+======================================================================+
-   | Image Name        | Enter a name for the image                                           |
+   | Image Name        | Enter a name for the image.                                          |
    +-------------------+----------------------------------------------------------------------+
-   | Image Description | Enter a description of the image                                     |
+   | Image Description | Enter a description for the image.                                   |
    +-------------------+----------------------------------------------------------------------+
-   | Image Source      | Browse the image source                                              |
+   | Image Source      | Browse for the image source file.                                    |
    +-------------------+----------------------------------------------------------------------+
-   | Format            | Select the image format (E.g. QCOW2) for the image                   |
+   | Format            | Select the image format (for example, QCOW2).                        |
    +-------------------+----------------------------------------------------------------------+
-   | Architecture      | Specify the architecture. E.g. i386 for a 32-bit/x86_64 for a 64-bit |
+   | Architecture      | Specify the architecture, for example ``i386`` for 32-bit or         |
+   |                   | ``x86_64`` for 64-bit images.                                        |
    +-------------------+----------------------------------------------------------------------+
    | Minimum Disk (GB) | Leave this field empty                                               |
    +-------------------+----------------------------------------------------------------------+
    | Minimum RAM (MB)  | Leave this field empty                                               |
    +-------------------+----------------------------------------------------------------------+
-   | Protected         | Select if only users with permissions can delete the image - Yes/No  |
+   | Protected         | Choose whether only users with the appropriate permissions can        |
+   |                   | delete the image.                                                    |
    +-------------------+----------------------------------------------------------------------+
 
 
 Doing the same with CLI
 -----------------------
 
-The simplest way to obtain a virtual machine image that works with OpenStack is to download one of offical
-images. 
-We recommend using the images in qcow2 format.
+The simplest way to obtain a virtual machine image that works with
+OpenStack is to download one of the official images. We recommend using
+images in QCOW2 format.
 
 .. code-block:: console
 
@@ -75,9 +79,10 @@ We recommend using the images in qcow2 format.
 Useful image properties
 -----------------------
 
-When uploading custom images, there are a couple of properties you can set that
-provide additional benefits, more than 28 drives to a vm, different topology, larger than
-2TB boot volumes, etc. The ones we recommend setting are;
+When uploading custom images, you can set a few properties that provide
+additional benefits, such as support for more than 28 drives per VM,
+different machine topologies, and boot volumes larger than 2 TB. We
+recommend setting the following properties:
 
 .. code-block::
 
@@ -85,8 +90,8 @@ provide additional benefits, more than 28 drives to a vm, different topology, la
     hw_scsi_model: virtio-scsi
     hw_qemu_guest_agent: yes
 
-You can set these whilst creating the image by using the
-``--property key=value`` parameter like so;
+You can set these properties while creating the image by using the
+``--property key=value`` parameter, like this:
 
 .. code-block:: console
 
@@ -94,17 +99,18 @@ You can set these whilst creating the image by using the
          --property hw_disk_bus=scsi --property hw_scsi_model=virtio-scsi --property hw_qemu_guest_agent=yes \
          fedora-coreos-34.20210919.3.0-openstack.x86_64
 
-You can also set or alter properties on an existing image using the same
-``--property key=value`` parameter like this;
+You can also set or change properties on an existing image by using the
+same ``--property key=value`` parameter, like this:
 
 .. code-block:: console
 
    $ openstack image set --property hw_machine_type=q35 --property hw_video_model=virtio cirros-0.5.2-x86_64-disk
 
-Below are some additional properties you can experiment with, mind you that not
-all images support all properties. Their default values are on the left,
-suggested values to the right. ``hw_machine_type`` is finicky on older images.
-``hw_firmware_type`` will currently only work on images that support secureboot.
+Below are some additional properties you can experiment with. Not all
+images support all properties. The default values are shown on the
+left, and the suggested values on the right. ``hw_machine_type`` can be
+finicky on older images. ``hw_firmware_type`` currently works only on
+images that support Secure Boot.
 
 .. code-block::
 
@@ -117,4 +123,5 @@ suggested values to the right. ``hw_machine_type`` is finicky on older images.
     | hw_watchdog_action: | disabled | reset     |
     +--------------------------------------------+
 
-You can read more about image properties here; https://docs.openstack.org/glance/latest/admin/useful-image-properties.html
+You can read more about image properties here:
+https://docs.openstack.org/glance/latest/admin/useful-image-properties.html
