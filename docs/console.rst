@@ -14,9 +14,9 @@ Accessing the console
 ---------------------
 
 You can access a graphical console for your instances from the Console tab
-in the Instances panel. For this to be meaningful, you must configure a user
-and a password in your instance, as most images come with unconfigured passwords,
-relying on ssh keys for authentication.
+in the Instances panel. For this to be useful, you must configure a user
+account and password in the instance, because most images do not have a
+password configured by default and instead rely on SSH keys for authentication.
 
 .. image:: images/dash-console.png
    :align: center
@@ -26,14 +26,14 @@ relying on ssh keys for authentication.
 Console limitations
 -------------------
 
-The web-based console offered in the dashboard is the last resort to be considered
-and is not suited for any productional use. Instead, we recommend that you use
-standard remote protocols for accessing the instances depending on the operating
+The web-based console offered in the dashboard should be used only as a
+last resort and is not suitable for production use. Instead, we recommend
+using standard remote access protocols appropriate for the operating
 system running on your instance.
 
 
-Example remote protocols
-------------------------
+Examples of remote access protocols
+-----------------------------------
 
 .. _ssh: https://en.wikipedia.org/wiki/Secure_Shell
 .. _vnc: https://en.wikipedia.org/wiki/Virtual_Network_Computing
@@ -41,41 +41,44 @@ Example remote protocols
 .. _rdp: https://en.wikipedia.org/wiki/Remote_Desktop_Protocol
 .. _teamviewer: https://en.wikipedia.org/wiki/TeamViewer
 
-Depending on use case and operating systems used, here are some suggestions you
-may consider for accessing your instances:
+Depending on your use case and the operating systems involved, here are
+some suggestions you may consider for accessing your instances:
 
 +---------------------------------+-------------------------------------------------+
 | Protocol                        | Description                                     |
 +=================================+=================================================+
-|Secure shell (ssh_)              |Secure shell is always available by default in   |
-|                                 |linux based instances. It's command based, and   |
-|                                 |does not offer a graphical console.              |
-|                                 |Authenication is key based.                      |
+|Secure shell (ssh_)              |Secure Shell is available by default on          |
+|                                 |Linux-based instances. It is command-line based  |
+|                                 |and does not provide a graphical console.        |
+|                                 |Authentication is key-based.                     |
 +---------------------------------+-------------------------------------------------+
-|Virtual Network Computer (vnc_)  |VNC is a platform independent method to access   |
-|                                 |a remote machine with graphical console. Clients |
-|                                 |and servers are available on most operating      |
-|                                 |systems. This protocol is used by ubuntu's       |
+|Virtual Network Computer (vnc_)  |VNC is a platform-independent way to access a    |
+|                                 |remote machine with a graphical console. Clients |
+|                                 |and servers are available for most operating     |
+|                                 |systems. This protocol is used by Ubuntu's       |
 |                                 |remote desktop function.                         |
 +---------------------------------+-------------------------------------------------+
-|x2go (x2go_)                     |X2Go gives remote access to the Linux graphical  |
-|                                 |user interface. It's very easy to configure, as  |
-|                                 |it runs over the SSH protocol. In fact, it works |
-|                                 |out of the box after installation. It's session  |
-|                                 |based, so you can resume your work after a       |
-|                                 |disconnect. Clients are available on all         |
-|                                 |operating systems.                               |
+|x2go (x2go_)                     |X2Go provides remote access to the Linux         |
+|                                 |graphical user interface. It is easy to          |
+|                                 |configure because it runs over SSH. In fact, it  |
+|                                 |works out of the box after installation. It is   |
+|                                 |session-based, so you can resume your work after |
+|                                 |a disconnect. Clients are available for all      |
+|                                 |major operating systems.                         |
 +---------------------------------+-------------------------------------------------+
-|Team Viewer (teamviewer_)        |Team Viewer is proprietary protocol offering     |
-|                                 |remote control of a remote machine. Clients and  |
-|                                 |servers are available for many operating systems |
+|Team Viewer (teamviewer_)        |TeamViewer is a proprietary protocol that        |
+|                                 |provides remote control of a machine. Clients    |
+|                                 |and servers are available for many operating     |
+|                                 |systems.                                         |
 +---------------------------------+-------------------------------------------------+
-|Remote Desktop Protocol (rdp_)   |RDP is a proprietary protocol from Microsoft,    |
-|                                 |however, clients are available for most systems. |
-|                                 |For Linux, xrdp is a well-known RDP server       |
+|Remote Desktop Protocol (rdp_)   |RDP is a proprietary protocol from Microsoft.    |
+|                                 |However, clients are available for most          |
+|                                 |operating systems. On Linux, xrdp is a           |
+|                                 |well-known RDP server.                           |
 +---------------------------------+-------------------------------------------------+
 
-Please note that all the above-mentioned protocols require you to modify or create
-security groups. In addition, Linux-based cloud images will not have a graphical
-console installed by default. If you want to use a graphical console, you need to
-install the appropriate packages. For a full example, see `Lightweight Linux remote desktop environment`_.
+Please note that all of the protocols listed above require you to create
+or modify security groups. In addition, Linux-based cloud images do not
+include a graphical console by default. If you want to use a graphical
+remote desktop, you need to install the appropriate packages. For a
+complete example, see `Lightweight Linux remote desktop environment`_.
