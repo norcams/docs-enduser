@@ -28,7 +28,7 @@ to proceed.
 Create a virtual machine
 ------------------------
 
-Once you have an SSH keypair defined, you can proceed with creating a
+Once you have an SSH key pair, you can proceed with creating a
 virtual machine (instance). Navigate to **Project** -> **Compute**
 -> **Instances**:
 
@@ -44,15 +44,16 @@ Click **Launch Instance**. The following window will appear:
 
 In this window, enter the following values:
 
-* **Instance Name**: Select a name for your new virtual machine
+* **Instance Name**: Choose a name for your new virtual machine.
 
-* **Description**: Optionally set a description
-  
-* **Availability Zone**: Leave this at its default value
+* **Description**: Optionally enter a description.
+   
+* **Availability Zone**: Leave this at its default value.
 
-* **Instance Count**: How many virtual machines to create (usually only 1)
+* **Instance Count**: Specify how many virtual machines to create,
+  usually just one.
 
-When finished with this tab, select the next, **Source**:
+When you are finished with this tab, select the next one, **Source**:
 
 .. figure:: images/dashboard-create-instance-06.png
    :align: center
@@ -63,7 +64,7 @@ default. In this case, the virtual machine will boot from a standard
 cloud image. When selecting this option, you can choose from a list of
 images. In our example, we have selected "GOLD CentOS 8".
 
-When finished with this tab, select the next, **Flavor**:
+When you are finished with this tab, select the next one, **Flavor**:
 
 .. figure:: images/dashboard-create-instance-07.png
    :align: center
@@ -73,20 +74,20 @@ This is where you select the flavor for the virtual machine, i.e. a
 pre-defined set of compute resources. In our example, we've selected
 the "Small" flavor, which is just enough to run our CentOS instance.
 
-When finished with this tab, select the next, "Networks":
+When you are finished with this tab, select the next one, **Networks**:
 
 .. figure:: images/dashboard-create-instance-08.png
    :align: center
    :alt: Dashboard - Launch instance - Networks
 
-In NREC, there are two networks to choose from, "dualStack" and
+In NREC, there are two networks to choose from: "dualStack" and
 "IPv6". Both networks provide a public IPv6 address, so the difference
-lays in IPv4.
+lies in IPv4 connectivity.
 
-* **IPv6** provides a "private" IPv4 address (RFC 1918), which gives
-  the instance outbound IPv4 connectivity through NAT
+* **IPv6** provides a private IPv4 address (RFC 1918), which gives the
+  instance outbound IPv4 connectivity through NAT.
 
-* **dualStack** provides a public IPv4 address and a public IPv6
+* **dualStack** provides both a public IPv4 address and a public IPv6
   address.
 
 For more information, see `IPv6 or dualStack`_.
@@ -101,18 +102,18 @@ For more information, see `IPv6 or dualStack`_.
    limited. Login hosts at UiO and UiB have IPv6 configured, and can
    be used to manage your instances via IPv6.
 
-When finished with this tab, select the "Security Groups" tab:
+When you are finished with this tab, select the **Security Groups** tab:
 
 .. figure:: images/dashboard-create-instance-10.png
    :align: center
    :alt: Dashboard - Launch instance - Security Groups
 
-Here, select any `Security Groups`_ (i.e. IP filters) you want to add
-to the virtual machine. `The default security group`_ is already
-selected, and in our example we have another that we have created
-before. Choose which security groups should be applied to the
-instance. This can be also be edited at a later time. For more info,
-see the section `Allowing SSH and ICMP access`_ below.
+Here, select any `Security Groups`_ (IP filters) you want to add to the
+virtual machine. `The default security group`_ is already selected,
+and in our example we have added another one created earlier. Choose
+which security groups should be applied to the instance. This can also
+be edited later. For more information, see `Allowing SSH and ICMP
+access`_ below.
 
 When finished with this tab, select the **Key Pairs** tab:
 
@@ -120,11 +121,11 @@ When finished with this tab, select the **Key Pairs** tab:
    :align: center
    :alt: Dashboard - Launch instance - Key Pairs
 
-Here, choose which SSH keypair you want to assign to this virtual
-machine. Adding SSH public key to the instance is only done during
-instance creation and cannot be changed later.
+Here, choose which SSH key pair you want to assign to this virtual
+machine. The SSH public key can only be added during instance creation
+and cannot be changed later.
 
-When satisfied, clik "Launch" to create your virtual machine.
+When you are satisfied, click "Launch" to create your virtual machine.
 
 .. figure:: images/dashboard-create-instance-11.png
    :align: center
@@ -156,24 +157,24 @@ Click on **Create Security Group**:
    :align: center
    :alt: Dashboard - Create Security Group
 
-Fill in a name for the new security group, and optionally a
-description. Then click **Create Security Group**. The dashboard will
-automatically navigate into where you are expected to manage the
-security group rules:
+Enter a name for the new security group, and optionally a description.
+Then click **Create Security Group**. The dashboard will automatically
+take you to the page where you manage the security group rules:
 
 .. figure:: images/dashboard-create-secgroup-03.png
    :align: center
    :alt: Dashboard - Create Security Group
 
-You want to add a couple of rules. Click "Add Rule":
+Next, add a couple of rules. Click "Add Rule":
 
 .. figure:: images/dashboard-create-secgroup-04.png
    :align: center
    :alt: Dashboard - Create Security Group
 
-Select "ALL ICMP" from the drop-down menu under "Rule". Leave the rest
-at its default and click **Add**. Repeat the process and select "SSH"
-from the "Rule" drop-down menu, and the result should be:
+Select "ALL ICMP" from the drop-down menu under "Rule". Leave the other
+settings at their default values and click **Add**. Repeat the process
+and select "SSH" from the same drop-down menu. The result should look
+like this:
 
 .. figure:: images/dashboard-create-secgroup-05.png
    :align: center
@@ -182,7 +183,7 @@ from the "Rule" drop-down menu, and the result should be:
 .. NOTE::
    In this case we are adding ICMP and SSH from a single machine
    (login.uio.no) via IPv6. You will have to repeat the process for
-   the IPv4 address if you want to open for IPv4 as well.
+   the IPv4 address if you want to allow IPv4 as well.
 
 Navigate to **Compute** -> **Instances**, and use the drop-down menu
 to the right of your newly created virtual machine. Select **Edit
@@ -205,7 +206,7 @@ Accessing the virtual machine
 -----------------------------
 
 With a proper security group in place, the virtual machine is now
-reachable from the Internet:
+reachable from the internet:
 
 .. code-block:: console
 
@@ -220,11 +221,10 @@ reachable from the Internet:
   4 packets transmitted, 4 received, 0% packet loss, time 3002ms
   rtt min/avg/max/mdev = 5.965/6.170/6.570/0.244 ms
 
-You can log in to the virtual machine using the SSH key assigned to
-the virtual machine. For more information, visit `Connecting to the
-instance`_. For graphical access,
-you need to install required software packages and choose a remote protocol,
-as described in `Example remote protocols`_.
+You can log in to the virtual machine using the SSH key assigned to it.
+For more information, see `Connecting to the instance`_. For graphical
+access, you need to install the required software packages and choose a
+remote protocol, as described in `Example remote protocols`_.
 
 
 Doing the same with CLI
@@ -232,7 +232,7 @@ Doing the same with CLI
 
 .. _Installing the CLI tools: http://docs.nrec.no/api.html#openstack-command-line-interface-cli
 
-For information on how to install the *command line tools*, check the section
+For information about installing the *command line tools*, see
 `Installing the CLI tools`_.
 
 #. Listing any existing servers, keypairs and security groups:
@@ -252,8 +252,8 @@ For information on how to install the *command line tools*, check the section
      | 6743c744-1a06-462e-82e6-85c9d0b2399f | default | Default security group | 24823ac5a6dd4d27966310600abce54d | []   |
      +--------------------------------------+---------+------------------------+----------------------------------+------+
 
-   In this example, we have no servers and keypairs, and our copy of
-   the default security group.
+   In this example, we have no servers or key pairs, and only the
+   default security group.
 
 #. Uploading an SSH key:
 
@@ -382,4 +382,3 @@ For information on how to install the *command line tools*, check the section
      +--------------------------------------+----------+--------+----------------------------------------+---------------+----------+
      | 9fb1f289-81ae-4b6d-be52-995434ab9978 | myserver | ACTIVE | IPv6=2001:700:2:8201::13f2, 10.2.2.104 | GOLD CentOS 8 | m1.small |
      +--------------------------------------+----------+--------+----------------------------------------+---------------+----------+
-
