@@ -38,7 +38,7 @@ When these requirements are in place, you can manage the zone and its records co
 Special case for UiO users
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-UiO has acquired the DNS zone **uiocloud.no**, and can delegate sub‑zones to projects using NREC. To delegate a sub‑zone of **uiocloud.no**, email hostmaster@usit.uio.no.
+UiO has acquired the DNS zone **uiocloud.no**, and can delegate sub‑zones to projects using NREC. To delegate a sub‑zone of **uiocloud.no**, email usit-hostmaster@rt.uio.no.
 
 Accessing the DNS zones GUI panel
 ---------------------------------
