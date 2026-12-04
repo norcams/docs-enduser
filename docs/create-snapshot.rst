@@ -9,15 +9,16 @@ Last changed: |date|
 
 .. contents::
 
-You can create a snapshot and use it as the base for your new instances.
+You can create a snapshot and use it as the base image for new
+instances.
 
 
 Create a snapshot
 -----------------
 .. NOTE::
-   Make sure that the instance is turned off, before creating a snapshot.
+   Make sure the instance is turned off before creating a snapshot.
 
-In the dashboard, select **Instances** in the **Compute** tab:
+In the dashboard, select **Instances** under the **Compute** tab:
 
 .. image:: images/create-snapshot-01.png
    :align: center
@@ -25,7 +26,7 @@ In the dashboard, select **Instances** in the **Compute** tab:
 
 
 
-Click on ``Create Snapshot``, and the following window appears:
+Click ``Create Snapshot``. The following window appears:
 
 .. image:: images/create-snapshot-02.png
    :align: center
@@ -33,8 +34,8 @@ Click on ``Create Snapshot``, and the following window appears:
    
    
 
-Fill in the **Snapshot Name** and click on ``Create Snapshot``. The snapshot
-will be created and located under **Images** in the **Compute** tab:
+Enter a **Snapshot Name** and click ``Create Snapshot``. The snapshot
+will be created and appear under **Images** in the **Compute** tab:
 
 .. image:: images/create-snapshot-03.png
    :align: center
@@ -42,7 +43,8 @@ will be created and located under **Images** in the **Compute** tab:
    
    
 
-Once the snapshot is created, you can start up a new instance using this image.
+Once the snapshot has been created, you can launch a new instance from
+this image.
 
 .. image:: images/create-snapshot-04.png
    :align: center
@@ -52,7 +54,7 @@ Once the snapshot is created, you can start up a new instance using this image.
 
 Launch a snapshot
 -----------------
-Select *Images* in the *Compute* tab:
+Select *Images* under the *Compute* tab:
 
 .. image:: images/create-snapshot-05.png
    :align: center
@@ -60,14 +62,16 @@ Select *Images* in the *Compute* tab:
 
 
 
-Choose the snapshot, and click on ``Launch``, and further steps are described under *create virtual machine*.
+Select the snapshot and click ``Launch``. The remaining steps are
+described in *Create a virtual machine*.
 
-The new instance contains now the expected customizations made earlier in your previous instance. 
+The new instance will now contain the customizations made earlier in the
+original instance.
 
 Doing the same with CLI
 -----------------------
 
-Listing any existing servers:
+List existing servers:
 
 .. code-block:: console
      
@@ -78,7 +82,7 @@ Listing any existing servers:
     | d281daef-e6b2-4dc5-979b-9c4fcec19b82 | DemoInstance | SHUTOFF| IPv6=2000:200:2:2000::200a, 10.2.0.02 | GOLD Ubuntu 16.04 LTS |
     +--------------------------------------+--------------+--------+---------------------------------------+-----------------------+
 
-Creating snapshot of an existing server:
+Create a snapshot of an existing server:
 
 .. code-block:: console
      
@@ -109,7 +113,7 @@ Creating snapshot of an existing server:
     | visibility       | private                                                                                                               |
     +------------------+-----------------------------------------------------------------------------------------------------------------------+
 
-Listing available images:
+List available images:
   
 .. code-block:: console
      
