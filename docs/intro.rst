@@ -20,28 +20,28 @@ Last changed: |date|
 About
 -----
 
-The NREC cloud_ is based on OpenStack_, which is a large framework
-of software components used to deliver an Infrastructure-as-a-Service_
-consisting of compute, networking and storage resources.
+The NREC cloud_ is based on OpenStack_, a large framework of software
+components used to deliver Infrastructure-as-a-Service_ with compute,
+networking, and storage resources.
 
-This document is aimed at the end user. We'll borrow a lot from the
-`OpenStack End User Guide`_, including linking to this guide where
-appropriate.
-
+This document is intended for end users. We borrow from the
+`OpenStack End User Guide`_, and link to it where appropriate.
 
 
-*NREC* is a collaboration project between the University of Bergen and
-the University of Oslo, with additional sponsorships from NeIC
-(Nordic e-Infrastructure Collaboration).
-We've been in production since 2016 and are currently providing cloud
-infrastructure for several high profile academic projects, including CERN's
-ALICE and ATLAS experiments. Our hardware is located exclusively on-premise,
-our services are developed locally and we are almost entirely based on Open
-Source Software and open standards, making us a more transparent alternative
+
+*NREC* is a collaborative project between the University of Bergen and
+the University of Oslo, with additional support from NeIC (Nordic
+e-Infrastructure Collaboration). We have been in production since 2016
+and currently provide cloud infrastructure for several high-profile
+academic projects, including CERN's ALICE and ATLAS experiments. Our
+hardware is located exclusively on premises, our services are
+developed locally, and we are based almost entirely on open-source
+software and open standards, making us a more transparent alternative
 to commercial cloud providers.
 
-We are a community cloud aiming to provide a modern, flexible and secure IT
-infrastucture, tailored to the needs of the research and higher education sector.
+We are a community cloud that aims to provide modern, flexible, and
+secure IT infrastructure tailored to the needs of the research and
+higher-education sector.
 
 Who can use NREC?
 ------------------------------
@@ -59,18 +59,18 @@ Who can use NREC?
 .. _University of Oslo (UiO): http://www.uio.no/
 .. _Norwegian Veterinary Institute: https://www.vetinst.no/
 .. _Western Norway University of Applied Sciences (HVL): https://www.hvl.no/
-.. _University of Adger (UiA): https://www.uia.no/
+.. _University of Agder (UiA): https://www.uia.no/
 
 
 .. IMPORTANT::
    Before using this cloud service, you should familiarize yourself
    with our `Terms of Service`_.
 
-The following educational institutions are eligible for using NREC.
-The requirement is that you have a Feide account from any of these
-universities or colleges.  Use of NREC is covered by UiB and UiO for
-their users. This includes both private and shared projects.  Other
-institutions follow a pricing scheme according to `Pricing`_.
+The following educational institutions are eligible to use NREC. The
+requirement is that you have a Feide account from one of these
+universities or colleges. Use of NREC is covered by UiB and UiO for
+their users, including both private and shared projects. Other
+institutions follow the pricing scheme described under `Pricing`_.
 
 +----------------------------------------------------------+---------------------------------+
 | University / College / Organization                      | Type of access                  |
@@ -89,7 +89,7 @@ institutions follow a pricing scheme according to `Pricing`_.
 +----------------------------------------------------------+---------------------------------+
 | `Norwegian Veterinary Institute`_                        | Limited testing                 |
 +----------------------------------------------------------+---------------------------------+
-| `University of Adger (UiA)`_                             | Limited testing                 |
+| `University of Agder (UiA)`_                             | Limited testing                 |
 +----------------------------------------------------------+---------------------------------+
 | `Western Norway University of Applied Sciences (HVL)`_   | Limited testing                 |
 +----------------------------------------------------------+---------------------------------+
@@ -103,29 +103,29 @@ What can you do with NREC?
 ---------------------------------------
 
 As an OpenStack cloud end user, you can provision your own resources
-within the limits set by cloud administrators.
+within the limits set by the cloud administrators.
 
-The examples in this guide show you how to perform tasks by using the
+The examples in this guide show how to perform tasks using the
 following methods:
 
 * OpenStack dashboard. Use this web-based graphical interface to view,
   create, and manage resources.
 
 * OpenStack command-line clients. Each core OpenStack project has a
-  command-line client that you can use to run simple commands to view,
-  create, and manage resources in a cloud and automate tasks by using
-  scripts.
+  command-line client that you can use to run simple commands for
+  viewing, creating, and managing resources in a cloud, and for
+  automating tasks with scripts.
 
 You can modify these examples for your specific use cases.
 
-In addition to these ways of interacting with a cloud, you can access
-the OpenStack APIs directly or indirectly through cURL commands or
-open SDKs. You can automate access or build tools to manage resources
-and services by using the native OpenStack APIs.
+In addition to these ways of interacting with the cloud, you can
+access the OpenStack APIs directly or indirectly through cURL commands
+or open SDKs. You can automate access or build tools to manage
+resources and services by using the native OpenStack APIs.
 
 To use the OpenStack APIs, it helps to be familiar with HTTP/1.1,
-RESTful_ web services, the `OpenStack services`_, and JSON_ or XML_ data
-serialization_ formats.
+RESTful_ web services, the `OpenStack services`_, and the JSON_ or
+XML_ serialization_ formats.
 
 
 Concepts
@@ -141,11 +141,11 @@ layers:
    :align: center
    :alt: Public Domain, https://commons.wikimedia.org/w/index.php?curid=18327835
 
-The NREC cloud provides
+The NREC cloud provides:
 
-* Self service via a web portal to create, manage and delete virtual
-  machines.
-* Programmable through command line tools and programming language
+* Self-service through a web portal for creating, managing, and
+  deleting virtual machines.
+* Programmability through command-line tools and programming-language
   libraries.
 * Elasticity, in that you can create virtual machines (up to your
   quota) and delete them when they are no longer needed.
@@ -156,9 +156,9 @@ The NREC cloud provides
    :align: center
    :alt: OpenStack overview
 
-OpenStack is an open source cloud computing software, which provides
-an efficient pooling of on-demand, self-managed virtual
-infrastructure, consumed as a service.
+OpenStack is open-source cloud computing software that provides
+efficient pooling of on-demand, self-managed virtual infrastructure
+consumed as a service.
 
 
 OpenStack components
@@ -171,18 +171,17 @@ OpenStack components
 .. _Horizon: http://www.openstack.org/software/releases/rocky/components/horizon
 .. _Neutron: http://www.openstack.org/software/releases/rocky/components/neutron
 
-OpenStack is a large framework that consists of an increasingly
-growing number of components. The following components are installed
-in NREC. Each of the components have a general
-description and a code name. The latter is mostly used in development,
-but both terms are used interchangeably.
+OpenStack is a large framework that consists of a growing number of
+components. The following components are installed in NREC. Each
+component has a general description and a code name. The code name is
+used mostly in development, but both terms are used interchangeably.
 
 +-----------------------------+-------------------------------------------------+
 | Component                   | Description                                     |
 +=============================+=================================================+
 |Compute (Nova_)              |Manages the lifecycle of compute instances in an |
 |                             |OpenStack environment. Responsibilities include  |
-|                             |spawning, scheduling and decomissioning of       |
+|                             |spawning, scheduling and decommissioning of      |
 |                             |machines on demand.                              |
 +-----------------------------+-------------------------------------------------+
 |Block Storage (Cinder_)      |Provides persistent block storage to running     |
@@ -198,10 +197,10 @@ but both terms are used interchangeably.
 |                             |images. OpenStack Compute makes use of this      |
 |                             |during instance provisioning.                    |
 +-----------------------------+-------------------------------------------------+
-|Dashboard (Horizon_)         |Provides a web-based self-service portal to      |
-|                             |interact with underlying OpenStack services, such|
-|                             |as launching an instance, assigning IP addresses |
-|                             |and configuring access controls.                 |
+|Dashboard (Horizon_)         |Provides a web-based self-service portal for     |
+|                             |interacting with underlying OpenStack services,  |
+|                             |such as launching an instance, assigning IP      |
+|                             |addresses, and configuring access controls.      |
 +-----------------------------+-------------------------------------------------+
 |Networking (Neutron_)        |Enables network connectivity as a service for    |
 |                             |other OpenStack services, such as OpenStack      |
@@ -222,16 +221,16 @@ Glossary
   The OpenStack infrastructure located at the University of Oslo (UiO).
 
 **Project**
-  A container used to group a set of resources such as virtual
-  machines, volumes and images with the same access rights and quota.
+  A container used to group resources such as virtual machines,
+  volumes, and images that share the same access rights and quotas.
 
 **Quota**
   A per-project limit such as the total number of cores or RAM
   permitted for a set of virtual machines.
 
 **Flavor**
-  A Flavor is the definition of the size of a virtual machine and its
-  characteristics (such as 2 core virtual machine with 8 GB of RAM).
+  A flavor defines the size and characteristics of a virtual machine,
+  for example a 2-core virtual machine with 8 GB of RAM.
 
 **Image**
   A virtual machine image is a single file that contains a virtual
@@ -245,9 +244,10 @@ Glossary
   time. You can also create a snapshot from or delete a volume.
 
 **Snapshot**
-  A snapshot provides a copy of a currently running VM or volume which
-  can be stored into an external service such as Glance. A snapshot of a VM is an image.
-  To make this distinction, the guide may refer to a snapshot of a VM as a snapshot image.
+  A snapshot provides a copy of a running VM or volume that can be
+  stored in an external service such as Glance. A snapshot of a VM is
+  an image. To make this distinction clear, the guide may refer to a
+  VM snapshot as a snapshot image.
 
 Conventions
 -----------
@@ -258,16 +258,16 @@ Notices
 You may encounter the following notices:
 
 .. NOTE::
-   A regular note, usually to explain something in more detail.
+   A regular note, usually used to explain something in more detail.
 
 .. IMPORTANT::
-   An important notice, something you need to be aware of.
+   An important notice about something you need to be aware of.
 
 .. TIP::
-   A practical tip, shortcuts etc.
+   A practical tip, such as a shortcut or useful technique.
 
 .. CAUTION::
-   Tread carefully, easy to make mistakes..
+   Tread carefully; it is easy to make mistakes.
 
 .. WARNING::
    Warns about something potentially dangerous or destructive.
@@ -276,17 +276,17 @@ You may encounter the following notices:
 Command prompts
 ~~~~~~~~~~~~~~~
 
-A lot of OpenStack interaction is possible by utilizing the command
-prompt. When describing something that should be done on the command
-line, this text will use the following convention:
+Many OpenStack tasks can be performed from the command line. When
+describing commands to run, this documentation uses the following
+convention:
 
 .. code-block:: console
 
   $ command
   Some command output
 
-If the command should be run by the root user, the prompt will instead
-be the following:
+If a command must be run as the root user, the prompt will look like
+this:
 
 .. code-block:: console
 
