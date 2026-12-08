@@ -3,17 +3,16 @@ Object Storage
 ==============
 
 .. IMPORTANT::
-   The object storage is only available as a **PILOT SERVICE**. Do not
-   use it for important data. The service is available in the BGO and
+   Object storage is available only as a **PILOT SERVICE**. Do not use
+   it to store important data. The service is available in the BGO and
    OSL regions.
 
 .. WARNING::
-   At this point in time, due to physical constraints on the backing
-   hardware, the object storage service is not suited for
-   very high volume usage. If you need either a high volume of objects, a
-   high volume of transactions, or a high volume of storage capacity,
-   please reach out to the NREC team in our slack channel, or via an
-   email to support@nrec.no.
+   Because of physical limitations of the backing hardware, the service
+   is not suited to very high-volume use. If you need to store a very
+   large number of objects, process a high volume of transactions, or
+   use a large amount of storage, contact the NREC team via Slack or
+   email at support@nrec.no.
 
 .. contents::
 
@@ -26,40 +25,37 @@ Object Storage
 Access
 ======
 
-To gain access to the object storage pilot service please send an email to
-support@nrec.no and tell us the name of the project that should have
-access to object storage.
+To request access to the object storage pilot service, email
+support@nrec.no with the name of the project that needs access.
 
 Usage
 =====
 
-Our object storage support two different APIs:
+Our object storage supports two APIs:
 
 * `OpenStack Swift`_
 * `Amazon S3`_
 
-The endpoint URLs are
+The following are the endpoint URLs for the BGO and OSL regions,
+respectively:
 
 .. code-block:: none
 
   https://object.api.bgo.nrec.no
   https://object.api.osl.nrec.no
 
-for the BGO and OSL regions respectively.
-
-
 Dashboard (Swift)
 -----------------
 
-This is a simple web GUI where you can create containers (buckets) and upload
-and download files.
+This simple web interface lets you create containers (buckets) and
+upload and download files.
 
 
-Openstack CLI (Swift)
+OpenStack CLI (Swift)
 ---------------------
 
-You will need to install the python swiftclient for openstack. You will then
-be able to create containers (buckets) and upload and download files.
+Install the Python ``swiftclient`` package for OpenStack. You can then
+create containers (buckets) and upload and download files.
 
 * For Fedora and RHEL, Alma Linux, Rocky Linux and CentOS Stream 8.x and later:
 
@@ -72,11 +68,11 @@ Amazon S3 Tools: s3cmd (S3)
 ---------------------------
 
 .. WARNING::
-  Make sure you have :file:`export OS_INTERFACE=public` in your RC-file used
-  with openstack cli
+  Ensure that the OpenStack RC file includes
+  ``export OS_INTERFACE=public``.
 
-To use the S3 API you will first need to create EC2 credentials.
-With openstack cli (version 3.8+) run:
+To use the S3 API, first create EC2 credentials. With OpenStack CLI
+version 3.8 or later, run:
 
 .. code-block:: none
 
@@ -93,7 +89,7 @@ Install s3cmd:
 
     # yum install s3cmd
 
-and create a config file :file:`~/.s3cfg`
+Then create a configuration file at :file:`~/.s3cfg`.
 
 .. code-block:: ini
 
@@ -103,20 +99,20 @@ and create a config file :file:`~/.s3cfg`
   host_bucket = object.api.bgo.nrec.no
   secret_key = <secret_key>
 
-See `Amazon S3 Tools`_ for more information
+See `Amazon S3 Tools`_ for more information.
 
 AWS CLI (S3)
 ------------
 
-`AWS CLI`_ can be installed on Fedora and RHEL, Alma Linux, Rocky
-Linux and CentOS Stream 8.x and later with EPEL_ enabled:
+You can install `AWS CLI`_ on Fedora and RHEL, Alma Linux, Rocky Linux,
+and CentOS Stream 8.x or later with EPEL_ enabled:
 
 .. code-block:: console
 
   # yum install awscli
 
-You need to create EC2 credentials, as described for the s3cmd usage. Configuration
-of the `AWS CLI`_ may be performed in several ways. A simple method is to use
+Create EC2 credentials as described in the ``s3cmd`` section. You can
+configure the `AWS CLI`_ in several ways; one simple method is to set
 environment variables:
 
 .. code-block:: bash
@@ -129,8 +125,9 @@ environment variables:
 See `AWS CLI`_ for more information.
 
 .. NOTE::
-  `AWS_ENDPOINT_URL` was introduced in AWS_CLI 2.13 (2023) and may not be available in the version supplied from the OS aws cli package.
-  The endpoint url can be set by supplying it as a parameter:
+  ``AWS_ENDPOINT_URL`` was introduced in AWS CLI 2.13 (2023) and may
+  not be available in the AWS CLI package provided by your operating
+  system. Alternatively, pass the endpoint as a parameter:
 
 .. code-block:: none
 
@@ -139,8 +136,8 @@ See `AWS CLI`_ for more information.
 Public Access (S3)
 ==================
 
-To access a public object you will first set public ACL. The URL to access it
-will be on the form:
+To access a public object, first set its public ACL. Its URL has this
+format:
 
 .. code-block:: none
 
@@ -155,16 +152,16 @@ Example:
 Object Locking (S3)
 ===================
 
-Using the S3 object lock mechanism, you can use object lock concepts like retention
-period, legal hold, and bucket configuration to implement Write-Once-Read_Many (WORM)
-functionality. In the following example we will use `AWS CLI`_ to create a bucket and
-configure object locking for new objects put there.
+S3 Object Lock lets you use retention periods, legal holds, and bucket
+configuration to implement Write Once, Read Many (WORM) functionality.
+This example uses the `AWS CLI`_ to create a bucket and configure
+object locking for new objects.
 
 .. IMPORTANT::
-   The object version(s), not the object name, is the defining and required value
-   for object lock to perform correctly to support the **GOVERNANCE** or **COMPLIANCE**
-   mode. You need to know the version of the object when it is written so that you can
-   retrieve it at a later time.
+   For Object Lock to work correctly in **GOVERNANCE** or **COMPLIANCE**
+   mode, you must identify an object by its version, not its name. Record
+   the version when the object is uploaded so that you can retrieve it
+   later.
 
 First, create a bucket and enable object locking for the new bucket.
 
@@ -172,8 +169,9 @@ First, create a bucket and enable object locking for the new bucket.
 
   $ aws s3api create-bucket --bucket myimportantbackup --object-lock-enabled-for-bucket
 
-Set a retention period for the bucket. In this example, we set a 30 days retention
-period. This will be the default for new objects put into this bucket.
+Set a retention period for the bucket. In this example, we set a
+30-day retention period, which will apply by default to new objects
+uploaded to the bucket.
 
 .. code-block:: console
 
@@ -182,19 +180,20 @@ period. This will be the default for new objects put into this bucket.
   "Rule": { "DefaultRetention": { "Mode": "GOVERNANCE", "Days": 30 }}}'
 
 .. NOTE::
-  You can choose either the **GOVERNANCE** or **COMPLIANCE** mode for the ``RETENTION_MODE`` in S3
-  object lock, to apply different levels of protection to any object version that is protected
-  by object lock.
+  You can choose either **GOVERNANCE** or **COMPLIANCE** for
+  ``RETENTION_MODE``. Each mode provides a different level of
+  protection for object versions protected by Object Lock.
 
-  In **GOVERNANCE** mode, users cannot overwrite or delete an object version or alter its lock
-  settings unless they have special permissions.
+  In **GOVERNANCE** mode, users cannot overwrite or delete a protected
+  object version or change its lock settings unless they have special
+  permissions.
 
-  In **COMPLIANCE** mode, a protected object version cannot be overwritten or deleted by any user.
-  When an object is locked in **COMPLIANCE** mode, its ``RETENTION_MODE`` cannot be changed, and
-  its retention period cannot be shortened. **COMPLIANCE** mode helps ensure that an object version
-  cannot be overwritten or deleted for the duration of the period.
+  In **COMPLIANCE** mode, no user can overwrite or delete a protected
+  object version. Its ``RETENTION_MODE`` cannot be changed, and its
+  retention period cannot be shortened. This mode ensures that the
+  version remains protected for the duration of its retention period.
 
-Put an object into det bucket with a specific retention time set:
+Upload an object to the bucket with a specific retention period:
 
 .. code-block:: console
 
@@ -206,7 +205,7 @@ Put an object into det bucket with a specific retention time set:
       "VersionId": "BT5ILU5W8KCqi5BXHOptVDFb.JyHXFc"
   }
 
-Now upload another object, using the same key:
+Now upload another object using the same key:
 
 .. code-block:: console
 
@@ -218,7 +217,7 @@ Now upload another object, using the same key:
       "VersionId": "ynk5tyro6BufAQaKfPA0yg3vY6lKAh6"
   }
 
-List the object versions from the bucket:
+List the object versions in the bucket:
 
 .. code-block:: console
 
@@ -256,7 +255,7 @@ List the object versions from the bucket:
     "RequestCharged": null
   }
 
-List only the latest objects:
+List the latest objects in the bucket:
 
 .. code-block:: console
 
