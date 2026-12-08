@@ -11,17 +11,17 @@ Last changed: |date|
 .. _the default security group: security-groups.html#the-default-security-group
 
 Virtual machines in NREC are accessed using SSH key pairs. There are
-numerous ways to achieve this, depending on the OS on your local
-computer. The preferred method is to create an SSH key pair on your
-local computer (or use an already existing one), and upload the public
-key into NREC.
+several ways to work with them, depending on the operating system on
+your local computer. The preferred method is to create an SSH key pair
+on your local computer (or use an existing one) and upload the public
+key to NREC.
 
 .. figure:: images/ssh.png
    :align: center
    :alt: SSH illustration
 
 In order to access an instance in NREC, you need to specify the
-correct ssh public key when creating the instance:
+correct SSH public key when creating the instance:
 
 #. Create an SSH key pair (or use an existing one)
 
@@ -37,20 +37,18 @@ We will go through these steps in more detail.
 Creating a key pair
 -------------------
 
-There are two methods for creating an ssh key pair in NREC. To create
-an ssh key pair you should **EITHER**
+There are two ways to create an SSH key pair in NREC. To create an SSH
+key pair, choose one of the following:
 
 * `Importing an existing public key (recommended)`_: With this method
   you upload an existing public key into NREC. This is the recommended
-  approach
-
-**OR**
+  approach.
 
 * `Letting OpenStack create a key pair`_: Here, NREC will create a new
-  key pair and let you download the private key into a file
+  key pair and let you download the private key to a file.
 
-Most users should choose to create an ssh key pair on their client
-machine, and upload the public key to NREC.
+Most users should create an SSH key pair on their client machine and
+upload the public key to NREC.
 
 
 Importing an existing public key (recommended)
@@ -58,10 +56,10 @@ Importing an existing public key (recommended)
 
 **This is the recommended approach!**
 
-If the local computer is Linux, any BSD variant such as FreeBSD, MacOS
-or Windows, the easiest way is to create a key pair locally if you
-don't already have one, using the command ``ssh-keygen`` (on Windows
-it's called ``ssh-keygen.exe``):
+If your local computer runs Linux, a BSD variant such as FreeBSD,
+macOS, or Windows, the easiest approach is to create a key pair
+locally, if you do not already have one, by using the command
+``ssh-keygen`` (called ``ssh-keygen.exe`` on Windows):
 
 .. code-block:: console
 
@@ -87,10 +85,11 @@ it's called ``ssh-keygen.exe``):
   | .o++. . .       |
   +----[SHA256]-----+
 
-Before running ssh-keygen we're making sure that the current working
-directory is our home directory. In this case we are creating a key
-pair of type ed25519, which it recommended. We specify the output
-filename **.ssh/id_ed25519_nrec**. The files created in your home directory are
+Before running ``ssh-keygen``, we make sure that the current working
+directory is the home directory. In this example, we create an
+``ed25519`` key pair, which is recommended. We specify the output
+filename **.ssh/id_ed25519_nrec**. The files created in your home
+directory are:
 
 **.ssh/id_ed25519_nrec**
   This is the *private key*. It should be kept safe.
@@ -109,20 +108,21 @@ To import your existing public key into NREC, navigate to **Project**
 Click on **Import Key Pair**. In the dialog that appears, fill out the
 following:
 
-* **Key Pair Name**: Give the key pair a proper name, so you remember
-  what it is and where it can be accessed from (here: "homeoffice")
+* **Key Pair Name**: Give the key pair a meaningful name so that you
+  remember what it is and where it can be used from (here:
+  ``homeoffice``)
 
-* **Key Type**: Choose "SSH Key" from the drop-down menu
+* **Key Type**: Choose ``SSH Key`` from the drop-down menu
 
-* Either use **Choose File** and find the **.ssh/id_ed25519_nrec.pub** file, or
-  cut & paste the contents of **.ssh/id_ed25519_nrec.pub** into the "Public Key"
-  field
+* Either use **Choose File** to select the file
+  **.ssh/id_ed25519_nrec.pub**, or copy and paste the contents of
+  **.ssh/id_ed25519_nrec.pub** into the **Public Key** field
 
 .. figure:: images/dashboard-import-keypair-01.png
    :align: center
    :alt: Dashboard - Import an SSH key pair
 
-Click "Import Key Pair" and the key is saved:
+Click "Import Key Pair" and the key pair will be saved:
 
 .. figure:: images/dashboard-keypairs-01.png
    :align: center
@@ -162,7 +162,7 @@ You can then list your keys:
 Letting OpenStack create a key pair
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-You can let OpenStack create a key pair for you, if you don't wish to
+You can let OpenStack create a key pair for you if you do not want to
 create one locally or use an existing one. Navigate to **Project**
 -> **Compute** -> **Key Pairs**:
 
@@ -176,16 +176,16 @@ Click on **Create Key Pair**:
    :align: center
    :alt: Dashboard - Create an SSH key pair
 
-Choose a name for you key pair (here: "nrec"), select "SSH Key" from
-the **Key Type** drop-down menu, and click **Create Key Pair**. The newly
-created private key will be downloaded by the browser automatically as
-**<name>.pem** (here: "nrec.pem").
+Choose a name for your key pair (here: ``nrec``), select ``SSH Key``
+from the **Key Type** drop-down menu, and click **Create Key Pair**.
+The newly created private key will be downloaded automatically by the
+browser as **<name>.pem** (here: ``nrec.pem``).
 
 The name of the downloaded file is based on the name you provided
-earlier. In this example the file is called "nrec.pem" as "nrec" was
-provided as the key pair name. Remember to restrict the access to the
-private key, as SSH will refuse to use unless it's properly
-protected:
+earlier. In this example, the file is called ``nrec.pem`` because
+``nrec`` was provided as the key pair name. Remember to restrict
+access to the private key, as SSH will refuse to use it unless it is
+properly protected:
 
 .. code-block:: console
 
@@ -193,13 +193,13 @@ protected:
 
 ---------------------------------------------------------------------
 	 
-Using the CLI, you can have Openstack create a new key pair for you
+Using the CLI, you can have OpenStack create a new key pair for you
 using this command::
 
   openstack keypair create --private-key <file> <name>
 
-Where **<file>** is the name of the file in which the private key will
-be saved. If this option is omitted the contents of the private key
+Here, **<file>** is the name of the file in which the private key will
+be saved. If this option is omitted, the contents of the private key
 will be printed on the console.
   
 Example:
@@ -226,8 +226,8 @@ You can then list your keys:
   | nrec  | 9d:b5:68:c9:d4:53:ab:73:95:f7:85:a2:74:a8:41:9e |
   +-------+-------------------------------------------------+
 
-Remember to restrict the access to the private key, as SSH will refuse
-to use unless it's properly protected:
+Remember to restrict access to the private key, as SSH will refuse to
+use it unless it is properly protected:
 
 .. code-block:: console
 
@@ -243,13 +243,13 @@ Connecting to the instance
 .. IMPORTANT::
    Connecting to the instance requires that port 22 (the SSH port) is
    allowed through the firewall. For more information, see `Working
-   with Security Groups`_
+   with Security Groups`_.
 
-After creating an instance you will use the ssh key pair to connect to
-it. During the instance creation, NREC has added the public key into
-the **~/.ssh/authorized_keys** for the proper user. The default user name
-varies with the Linux distribution at the discretion of the
-vendor. The most common are:
+After creating an instance, you use the SSH key pair to connect to it.
+During instance creation, NREC adds the public key to the
+**~/.ssh/authorized_keys** file for the appropriate user. The default
+username varies by Linux distribution at the discretion of the
+vendor. The most common usernames are:
 
 ==================== ==============
 Image                Default user name
@@ -264,21 +264,21 @@ Image                Default user name
 **Windows Server**   ``Admin``
 ==================== ==============
 
-This is a non-exhaustive list. For all gold images, see `NREC GOLD
+This is a non-exhaustive list. For all GOLD images, see `NREC GOLD
 images`_. For images not listed here, consult the image vendor's
 documentation.
 
-To connect via ssh, we specify the private key file, the username and
+To connect via SSH, we specify the private key file, the username, and
 the IP address of the instance:
 
 .. code-block:: console
 
   $ ssh -i <keyfile> <username>@<ip-address>
 
-If the keyfile is the default, created using ssh-keygen and using
-the default filename, you can omit the **-i <keyfile>**
-option. Example for a CentOS instance, using a key called "nrec"
-created with ssh-keygen:
+If the key file is the default one created by ``ssh-keygen`` using the
+default filename, you can omit the **-i <keyfile>** option. Here is an
+example for a CentOS instance using a key called ``nrec`` created with
+``ssh-keygen``:
 
 .. code-block:: console
 
@@ -291,7 +291,7 @@ private key file, like this (example for "nrec.pem" above):
 
   $ ssh -i nrec.pem <username>@<ip-address>
 
-After successfully connecting to the instance. You can then
+After successfully connecting to the instance, you can then
 use **sudo** to gain root access:
 
 .. code-block:: console
@@ -304,53 +304,53 @@ use **sudo** to gain root access:
 Connecting through a proxy
 --------------------------
 
-In this paragraph we will show how to
+In this section, we show how to:
 
-* Use a jump host (also known as bastion host) as an IPv4-to-IPv6
-  proxy, and as a general access point that is particularly useful
-  when on mobile devices such as laptops
+* Use a jump host (also known as a bastion host) as an IPv4-to-IPv6
+  proxy and as a general access point, which is particularly useful
+  when working from mobile devices such as laptops
 
-* How to set up SSH multiplexing when using a jump proxy, for a
-  better workflow when connecting to NREC instances
+* Set up SSH multiplexing when using a jump proxy for a smoother
+  workflow when connecting to NREC instances
 
 Using security groups, you should attempt to limit the access to the
 instance as much as possible. This also applies to SSH access. We
 encourage the use of login hosts such as login.uio.no and login.uib.no
 to access your instances in NREC.
 
-We also encourage users to choose the «IPv6» network rather than
-«dualStack», if possible. With the «IPv6» network you need to connect
+We also encourage users to choose the **IPv6** network rather than
+**dualStack**, if possible. With the **IPv6** network, you need to connect
 to your instance from a host that has IPv6 (such as the login hosts
 mentioned above).
 
-Working with your instance from a login host, rather than your
-personal computer, can sometimes be cumbersome and make a less
-efficient workflow. It is possible to use a "jump host", such as
-login.uio.no and login.uib.no, as proxy when connecting to the
-instance::
+Working with your instance from a login host rather than from your
+personal computer can sometimes be cumbersome and lead to a less
+efficient workflow. It is possible to use a jump host, such as
+``login.uio.no`` or ``login.uib.no``, as a proxy when connecting to
+the instance::
 
   ssh -J <username>@<proxyhost> <image-username>@<nrec-instance>
 
-Example, if we were to connect to an Ubuntu instance using its IPv6
-address via login.uio.no:
+For example, to connect to an Ubuntu instance using its IPv6 address
+via ``login.uio.no``:
 
 .. code-block:: console
 
   $ ssh -J uiouser@login.uio.no ubuntu@2001:700:2:8301::1265
   uiouser@login.uio.no's password: 
 
-You don't need IPv6 on the client host for this to work! We're using
-login.uio.no as an IPv4-to-IPv6 proxy.
+You do not need IPv6 on the client machine for this to work. We are
+using ``login.uio.no`` as an IPv4-to-IPv6 proxy.
 
 There is a way to avoid having to specify ``-J <username>@<proxy>``
-every time. For this we need to create an ssh config file:
+every time. For this, we need to create an SSH config file:
 
 .. code-block:: console
 
   $ touch ~/.ssh/config
   $ chmod 0600 ~/.ssh/config
 
-The commands above creates an empty file with the correct
+The commands above create an empty file with the correct
 permissions. You can edit this file and add:
 
 .. code-block:: none
@@ -360,9 +360,9 @@ permissions. You can edit this file and add:
 
 Replace ``<proxy>`` with the name or IP of the proxy host, and
 ``<username>`` with your username at the proxy host. This configures
-ssh to use the proxy with all IPv6 addresses in NREC. With this config
-in place, you don't need to specify the jump proxy on the command
-line:
+SSH to use the proxy for all IPv6 addresses in NREC. With this
+configuration in place, you do not need to specify the jump proxy on
+the command line:
 
 .. code-block:: console
 
@@ -370,10 +370,10 @@ line:
   uiouser@login.uio.no's password: 
   ubuntu@2001:700:2:8301::1265: Permission denied (publickey).
 
-But what about the SSH key? You still need to provide the ssh key if
-it's not the default, as the example above shows. You may give the key
-on command line as described above, or you can specify the key in the
-config:
+But what about the SSH key? You still need to provide the SSH key if
+it is not the default one, as the example above shows. You can give
+the key on the command line as described above, or you can specify the
+key in the config:
 
 .. code-block:: none
 
@@ -381,8 +381,8 @@ config:
       ProxyJump uiouser@login.uio.no
       IdentityFile ~/.ssh/id_ed25519_nrec
 
-Then it works. But we can enhance the experience even further by using
-session multiplexing. We first add a directory under ``~/.ssh``, which
+This works, but we can improve the experience even further by using
+session multiplexing. First, we add a directory under ``~/.ssh`` that
 will hold our multiplexing sockets:
 
 .. code-block:: console
@@ -399,11 +399,11 @@ Then we add the following config for login.uio.no:
       ControlMaster auto
       ControlPersist 10m
 
-With this multiplexing config in place, we will have to authenticate
-to login.uio.no the first time, while any subsequent connections will
-use the same channel to the proxy host and not require
-authentication. It will also be much faster. Other SSH commands, such
-as scp, will also use this multiplexed session.
+With this multiplexing configuration in place, we need to authenticate
+to ``login.uio.no`` only the first time. Subsequent connections reuse
+the same channel to the proxy host and therefore do not require
+authentication again. They will also be much faster. Other SSH
+commands, such as ``scp``, will also use this multiplexed session.
 
 Our final ``~/.ssh/config``:
 
@@ -419,24 +419,24 @@ Our final ``~/.ssh/config``:
       ControlMaster auto
       ControlPersist 10m
 
-Obviously, you should replace the username, proxy hostname and
+Obviously, you should replace the username, proxy hostname, and
 identity file to work in your environment.
 
 
 Transferring data
 -----------------
 
-At some point you may want to transfer data to or from your instance,
-and SSH is a good tool for that as well. You can still use proxy host
-(manually or via configuration) as described above. For ease and
-simplicity we'll divide into to different scenarios: Transferring a
-single file, and transferring a directory recursively.
+At some point, you may want to transfer data to or from your instance,
+and SSH is a good tool for that as well. You can still use a proxy
+host (manually or via configuration) as described above. For
+simplicity, we divide this into two scenarios: transferring a single
+file and transferring a directory recursively.
 
 Transferring single file via SCP
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-When using SCP to transfer a file, use the syntax below. We provide
-examples with and without advanced options.
+To transfer a file with SCP, use the syntax below. Examples with and
+without advanced options follow.
 
 From instance to local machine::
 
@@ -495,11 +495,11 @@ Examples:
 Transferring single file via SFTP
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-With SFTP you can access the instance remotely and it behaves like an
-FTP server. You can for the most part use familiar FTP
-commands. Unlike with SCP, we connect to the server and have an open
-session which we can use to transfer files to and from the local
-machine, until we close the session. To open a session::
+With SFTP, you can access the instance remotely and it behaves like an
+FTP server. For the most part, you can use familiar FTP
+commands. Unlike with SCP, you connect to the server and keep an open
+session that can be used to transfer files to and from the local
+machine until you close it. To open a session::
 
   sftp <username>@<ip-address>
 
@@ -533,45 +533,45 @@ Examples:
       $ sftp -i ~/.ssh/id_ed25519_nrec -J uiouser@login.uio.no ubuntu@[3001:700:2:8200::268f]:/data
 
 Once you have opened an SFTP session, you can use common FTP
-commands. The most used are:
+commands. The most commonly used are:
 
-* **get remote-path [local-path]** : Retrieve the remote-path and
-  store it on the local machine.  If the local path name is not
-  specified, it is given the same name it has on the remote machine.
+* **get remote-path [local-path]**: Retrieve the remote path and store
+  it on the local machine. If the local path is not specified, the
+  file keeps its name from the remote machine.
 
-* **put local-path [remote-path]** : Upload local-path and store it on
-  the remote machine.  If the remote path name is not specified, it is
-  given the same name it has on the local machine.
+* **put local-path [remote-path]**: Upload the local path and store it
+  on the remote machine. If the remote path is not specified, the
+  file keeps its name from the local machine.
 
-* **lpwd** : Print local working directory
+* **lpwd**: Print the local working directory.
 
-* **pwd** : Display remote working directory
+* **pwd**: Display the remote working directory.
 
-* **lls [path]** : Display local directory listing of either path or
-  current directory if path is not specified.
+* **lls [path]**: Display a local directory listing for the specified
+  path, or for the current directory if no path is specified.
 
-* **ls [path]** : Display a remote directory listing of either path or
-  the current directory if path is not specified
+* **ls [path]**: Display a remote directory listing for the specified
+  path, or for the current directory if no path is specified.
 
-* **lcd [path]** : Change local directory to path.  If path is not
-  specified, then change directory to the local user's home directory
+* **lcd [path]**: Change the local directory to the specified path. If
+  no path is specified, change to the local user's home directory.
 
-* **cd [path]** : Change remote directory to path.  If path is not
-  specified, then change directory to the one the session started in.
+* **cd [path]**: Change the remote directory to the specified path. If
+  no path is specified, return to the directory where the session
+  started.
 
-These are only the commands most commonly used. Refer to the manual
-page of sftp for the rest, as well as more advanced usage of these
-commands::
+These are only the most commonly used commands. Refer to the ``sftp``
+manual page for the rest and for more advanced usage::
 
   man sftp
 
 Transferring directory recursively via RSYNC
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Whenever you want to transfer an entire directory including its
-contents to or from your instance, rsync is a good tool for the
-job. If you're not relying on proxy hosts or other exotic SSH options
-to make this work, you can use rsync very much like scp:
+Whenever you want to transfer an entire directory, including its
+contents, to or from your instance, ``rsync`` is a good tool for the
+job. If you are not relying on proxy hosts or other unusual SSH
+options, you can use ``rsync`` much like ``scp``:
 
 Rsync a directory to your instance from the local machine::
 
@@ -581,10 +581,10 @@ And vice versa::
 
   rsync -av <username>@<ip-address>:<source-dir> <target-dir>
 
-We use the options ``-a`` for archive mode, that makes sure that
-everything (permissions, owner etc.) is kept and the copy is as exact
-as possible. The option ``-v`` triggers verbose mode and can be
-omitted without altering the functionality.
+We use the option ``-a`` for archive mode, which ensures that
+everything (permissions, ownership, and so on) is preserved and the
+copy is as exact as possible. The option ``-v`` enables verbose mode
+and can be omitted without changing the functionality.
 
 Examples:
 
@@ -619,9 +619,8 @@ Examples:
    i.e. ``[`` → ``\[``, or put the whole argument in quotes.
 
 If you rely on SSH proxy hosts to connect to the instance, you will
-need to also use the option ``-e`` to specify the remote shell to
-use. In our case, we want to use ssh with options for specifying the
-key and proxy host.
+also need to use the ``-e`` option to specify the remote shell. In this
+case, we use SSH options to specify the key and proxy host.
 
 Rsync a directory to your instance from the local machine::
 
@@ -667,26 +666,26 @@ Examples:
 Deleting key pairs
 ------------------
 
-In order to delete a key pair in the GUI, navigate to **Project**
--> **Compute** -> **Key Pairs**. In the list of key pairs use
-the **Delete Key Pair** button to delete the key, or select keys and
-use the **Delete Key Pairs** button on the top right:
+To delete a key pair in the GUI, navigate to **Project** ->
+**Compute** -> **Key Pairs**. In the list of key pairs, use the
+**Delete Key Pair** button to delete a single key, or select multiple
+keys and use the **Delete Key Pairs** button at the top right:
 
 .. figure:: images/ssh-delete-keypair-01.png
    :align: center
    :alt: Dashboard - Delete key pairs
 
-Once a key pair is deleted, it is no longer accessible for use when
+Once a key pair is deleted, it is no longer available for use when
 provisioning new instances. Deleting a key pair will not affect
-running instances that uses that key pair.
+running instances that use that key pair.
 
 ---------------------------------------------------------------------
 
-Deleting a key pair using the CLI is done with this command::
+To delete a key pair using the CLI, run this command::
 
   openstack keypair delete [-h] <key> [<key> ...]
 
-First we list our key pairs (this can be omitted if you know the name
+First, list the key pairs (you can skip this step if you know the name
 of the key pair you want to delete):
 
 .. code-block:: console
@@ -700,28 +699,28 @@ of the key pair you want to delete):
   | mykey | e2:2e:26:df:5d:98:9e:8f:5e:fd:c7:d5:d0:6b:44:e7 |
   +-------+-------------------------------------------------+
 
-Then we delete the key pair:
+Then delete the key pair:
 
 .. code-block:: console
 
   $ openstack keypair delete foo
 
-You may specify more than one key pair to this command.
+You can specify more than one key pair in this command.
 
 
 Caveats and limitations
 -----------------------
 
-There are a few caveats and limitations that you should be aware of
-when using creating and using SSH key pairs in NREC:
+There are a few caveats and limitations to be aware of when creating
+and using SSH key pairs in NREC:
 
 * An SSH key pair in NREC follows the user-project-region
-  combination. This differs from most attributes that does not have
-  the user aspect. Due to the API/CLI user being a different user
-  (albeit with the same username) as the GUI user, keys created in GUI
-  are not visible in API/CLI, and vice versa.
+  combination. This differs from most other attributes, which do not
+  include the user aspect. Because the API/CLI user is a different
+  user (albeit with the same username) from the GUI user, keys created
+  in the GUI are not visible in the API/CLI, and vice versa.
 
 * It is possible to create an SSH key pair within the process of
-  creating an instance. This doesn't work properly. For best results,
-  create the ssh key pair before creating the instance, as described
+  creating an instance. This does not work properly. For best results,
+  create the SSH key pair before creating the instance, as described
   in this document.
