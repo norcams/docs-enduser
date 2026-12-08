@@ -11,18 +11,15 @@ Create and manage snapshots
 
 .. contents::
 
-You can create a snapshot from an instance, either as a backup, or to
-use it as the source image when creating new instances. Either way,
-there are a couple of things to consider before creating the snapshot:
+You can create a snapshot of an instance as a backup or as the source
+image for new instances. Before creating one, consider the following:
 
-* Does the instance have one or more volumes attached? If so, you may
-  need to comment out mounts from **/etc/fstab** first, to ensure that
-  new instances are able to boot without failures, if using the
-  snapshot as a source image for new instances.
+* Does the instance have attached volumes? If so, you may need to
+  comment out the corresponding mount entries in **/etc/fstab** so
+  that instances launched from the snapshot can boot successfully.
 
-* In order to ensure consistency when using the snapshot as a source
-  image for new instances, it is always best to shut down the instance
-  before taking a snapshot of it.
+* For a consistent snapshot to use as a source image, it is best to
+  shut down the instance before taking the snapshot.
 
 
 Create
@@ -59,9 +56,8 @@ Dashboard
       :align: center
       :alt: Dashboard - Snapshot Name
 
-The snapshot is now created, and will be located under **Images** in
-the **Compute** tab. The image list will be long, use the search field
-to enter part of the name of your image and it should appear:
+The snapshot will appear under **Images** in the **Compute** tab. If
+the list is long, search for part of the snapshot's name.
 
 .. image:: images/snapshot-05.png
    :align: center
@@ -85,9 +81,9 @@ CLI
      | fd35e22f-6519-46d5-95c1-01e80b02ca17 | test01 | ACTIVE | IPv6=2001:700:2:8201::1246, 10.2.2.105 | GOLD CentOS 8 | m1.small |
      +--------------------------------------+--------+--------+----------------------------------------+---------------+----------+
 
-#. Shut off the server for which you want a snapshot (this can be
-   omitted at the risk of compromising the integrity of the OS within
-   the snapshot):
+#. Shut down the server you want to snapshot. This step is optional,
+   but skipping it may compromise the integrity of the operating
+   system in the snapshot:
 
    .. code-block:: console
 
@@ -123,14 +119,12 @@ CLI
 Download
 --------
 
-There are valid reasons to download the snapshot to a local
-computer. One reason would be to have an off-site backup of the
-instance. Another is to upload the snapshot to another project in
-order to use it as a source image for instances in that project.
+You may want to download a snapshot to your local computer to keep an
+off-site backup or upload it to another project for use as a source
+image for new instances.
 
-Downloading a snapshot is not possible via the dashboard, it is only
-possible via the CLI or API. The steps needed to download the snapshot
-via CLI are detailed below.
+You cannot download a snapshot through the dashboard; use the CLI or
+API instead. The CLI steps are below.
 
 CLI
 ~~~
@@ -162,33 +156,38 @@ Upload
 
 If you have previously downloaded a snapshot as described in
 `Downloading a snapshot`_, you can upload it to a different project or
-region. An snapshot is uploaded as an image.
+region. A snapshot is uploaded as an image.
 
 .. NOTE::
-   The uploaded snapshot image will not have the same properties as the original image prior to snapshot and download. This may cause problems. One such problem is changed network interface card name for Debian instance. To solve this problem, you need to manually set the original properties to the uploaded snapshot image, as described in `troubleshooting`_. General useful image properties are described in `Upload and manage images`_. Please also check out `Frequently Asked Questions (FAQ)`_.
+   The uploaded image may not retain all the properties of the original
+   image. This can cause problems, such as a change to the network
+   interface name on a Debian instance. To resolve this, manually set
+   the original properties on the uploaded snapshot, as described in
+   `troubleshooting`_. See `Upload and manage images`_ for useful image
+   properties, and `Frequently Asked Questions (FAQ)`_ for more
+   information.
 
 Dashboard
 ~~~~~~~~~
 
-In order to upload a snapshot, navigate to **Images** and click on ``Create Image``:
+To upload a snapshot, navigate to **Images** and click ``Create Image``:
 
 .. image:: images/snapshot-10.png
    :align: center
    :alt: Dashboard - Compute -> Images -> create image
 
-In the window that appears, you have to specify a name for the image
-(here: "my-test-image"), select the file on your computer (here:
-"test01-snapshot.img") and select the image format. In our case, and
-for previously downloaded snapshots, the image format is "Raw":
+In the window that appears, enter an image name (here,
+"my-test-image"), select the file on your computer (here,
+"test01-snapshot.img"), and choose the image format. For this example
+and for previously downloaded snapshots, choose "Raw":
 
 .. image:: images/snapshot-11.png
    :align: center
    :alt: Dashboard - Compute -> Images -> image details
 
-You can also set an optional description, and metadata info such as
-disk and memory requirements. Click on "Create Image" to proceed. Note
-that images and snapshots are large files and uploading may take a
-very long time.
+You can also add a description and metadata, such as disk and memory
+requirements. Click "Create Image" to continue. Images and snapshots
+can be large, so uploading may take a long time.
 
 After the image has been uploaded, it will appear in the **Images**
 tab:
@@ -211,8 +210,8 @@ CLI
       OS_REGION_NAME=osl
       OS_PROJECT_NAME=DEMO-xxxxxxxx.uio.no
 
-   Change these variables according to which project and region where you
-   want to upload the snapshot, e.g.:
+   Set these variables for the project and region where you want to
+   upload the snapshot. For example:
 
    .. code-block:: console
 
@@ -225,10 +224,9 @@ Upload the image with:
   $ openstack image create --file test01-snapshot.img --disk-format raw my-test-image
   (output omitted)
 
-You need to specify the file name, disk format and a name for the
-image. Other metadata for the image may be set with additional
-options, se the output of ``openstack image create --help`` for more
-information.
+Specify the file, disk format, and image name. You can set additional
+image metadata with other options; see the output of
+``openstack image create --help`` for details.
 
 
 Launch
@@ -243,9 +241,11 @@ Select *Images* in the *Compute* tab:
    :align: center
    :alt: Dashboard - Launch Snapshot
 
-Choose the snapshot, and click on ``Launch``, and further steps are described under *create virtual machine*.
+Choose the snapshot and click ``Launch``. For the remaining steps, see
+`Create a Linux virtual machine`_.
 
-The new instance contains now the expected customizations made earlier in your previous instance. 
+The new instance will include the customizations from the original
+instance.
 
 Dashboard: By creating instance
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -261,11 +261,11 @@ proceed as normal:
    :alt: Dashboard - Compute -> Instances -> launch instance
 
 You can also launch an instance from the **Images** tab. Choose the
-snapshot, and click on ``Launch``, and further steps are described
-under `Create a Linux virtual machine`_.
+snapshot and click ``Launch``. For the remaining steps, see `Create a
+Linux virtual machine`_.
 
-The new instance contains now the expected customizations made earlier
-in your previous instance.
+The new instance will include the customizations from the original
+instance.
 
 CLI
 ~~~
@@ -283,22 +283,20 @@ Delete
 ------
 
 .. NOTE::
-   You can not delete a snapshot that is being used as a source image
-   for an instance. If you try to delete a snapshot that is in use as
-   a source image, you will get an error:
+   You cannot delete a snapshot while it is being used as the source
+   image for an instance. If you try, you will see an error:
 
    .. image:: images/snapshot-07.png
       :align: center
       :alt: Dashboard - Delete Snapshot ERROR
 
-In order to delete a snapshot that no longer need, follow these steps:
+To delete a snapshot that you no longer need, follow these steps:
 
 Dashboard
 ~~~~~~~~~
 
-#. Navigate to the **Images** tab under **Compute**. The image list
-   will be long, use the search field to enter part of the name of
-   your image and it should appear:
+#. Navigate to the **Images** tab under **Compute**. If the list is
+   long, search for part of the image name.
 
    .. image:: images/snapshot-05.png
       :align: center
